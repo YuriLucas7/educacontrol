@@ -3,6 +3,23 @@ export const authMode = import.meta.env.DEV && configuredMode !== 'api' ? 'demo'
 
 const apiBaseUrl = (import.meta.env.VITE_AUTH_API_URL || '').replace(/\/$/, '')
 
+const demoUsers = [
+  {
+    email: 'diretora@email.com.br',
+    password: '12345678',
+    name: 'Diretora',
+    role: 'Diretora',
+    permissions: ['grades:approve', 'grades:reopen'],
+  },
+  {
+    email: 'professora@email.com.br',
+    password: '12345678',
+    name: 'Professora',
+    role: 'Professora',
+    classes: ['7º C', '8º A', '8º B', '9º A'],
+  },
+]
+
 async function request(path, options = {}, allowUnauthorized = false) {
   let response
 
@@ -35,8 +52,24 @@ async function request(path, options = {}, allowUnauthorized = false) {
 
 export async function signIn({ email, password }) {
   if (authMode === 'demo') {
-    const name = email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase())
-    return { user: { email, name }, demo: true }
+    const normalizedEmail = email.trim().toLowerCase()
+    const demoUser = demoUsers.find((user) => user.email === normalizedEmail)
+    if (demoUser && demoUser.password !== password) {
+      throw new Error('E-mail ou senha incorretos.')
+    }
+    if (demoUser) {
+      const user = {
+        email: demoUser.email,
+        name: demoUser.name,
+        role: demoUser.role,
+        ...(demoUser.permissions ? { permissions: demoUser.permissions } : {}),
+        ...(demoUser.classes ? { classes: demoUser.classes } : {}),
+      }
+      return { user, demo: true }
+    }
+
+    const name = normalizedEmail.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase())
+    return { user: { email: normalizedEmail, name }, demo: true }
   }
 
   const payload = await request('/api/auth/login', {

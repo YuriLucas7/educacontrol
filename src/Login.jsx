@@ -49,7 +49,7 @@ function Login({ mode, initialError = '', onSignIn }) {
       <section className="login-main">
         <div className="login-panel">
           <div className="login-heading"><p className="eyebrow">ÁREA DA INSTITUIÇÃO</p><h2>Acesse sua conta</h2><p>Entre com seu e-mail e senha para continuar.</p></div>
-          {mode === 'demo' && <div className="login-demo-warning" role="note"><strong>Modo de demonstração</strong><span>O acesso não verifica credenciais e não protege os dados. Não use como autenticação em produção.</span></div>}
+          {mode === 'demo' && <div className="login-demo-warning" role="note"><strong>Modo de demonstração</strong><span>As contas demonstrativas são verificadas localmente, mas isso não protege os dados. Não use como autenticação em produção.</span></div>}
           {error && <p className="login-error" role="alert">{error}</p>}
           <form className="login-form" onSubmit={handleSubmit} noValidate>
             <label htmlFor="login-email">E-mail institucional</label>

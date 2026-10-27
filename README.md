@@ -13,7 +13,16 @@ The React Compiler is not enabled on this template because of its impact on dev 
 
 ## Autenticação
 
-No desenvolvimento local, o modo padrão é `demo`: qualquer e-mail válido e senha com pelo menos 8 caracteres abre uma sessão apenas em memória. A tela informa que esse modo não verifica credenciais e não protege os dados. Use-o somente para demonstrar a navegação. O modo demo é desativado em builds de produção, independentemente das variáveis de ambiente.
+No desenvolvimento local, o modo padrão é `demo`. Há duas contas demonstrativas predefinidas no frontend:
+
+| E-mail | Senha | Cargo |
+|---|---|---|
+| `diretora@email.com.br` | `12345678` | Diretora |
+| `professora@email.com.br` | `12345678` | Professora |
+
+As credenciais dessas duas contas são verificadas localmente. A professora recebe acesso demonstrativo às turmas existentes no protótipo (7º C, 8º A, 8º B e 9º A). Outros e-mails válidos ainda podem abrir uma sessão genérica de demonstração. Como o projeto não contém backend, essas contas e permissões não são autenticação segura: os dados de acesso estão no código cliente e as restrições de cargo valem apenas na interface. Use o modo demo somente para demonstração; não use essas credenciais nem os dados locais em produção. As contas não são gravadas no `localStorage` e não são duplicadas a cada acesso.
+
+O modo demo é desativado em builds de produção, independentemente das variáveis de ambiente. Em produção, o padrão é `api`. O backend precisa implementar:
 
 Em produção, o padrão é `api`. O backend precisa implementar:
 
@@ -23,7 +32,15 @@ Em produção, o padrão é `api`. O backend precisa implementar:
 
 Configure `VITE_AUTH_MODE=api` e, se necessário, `VITE_AUTH_API_URL` com a origem da API antes de iniciar ou compilar. O backend ainda precisa validar credenciais e autorização em todas as rotas protegidas e gerenciar uma sessão em cookie `HttpOnly`, `Secure` e `SameSite`, com proteção CSRF, hash de senhas e limitação de tentativas. O bloqueio do React é apenas navegação da interface, nunca substitui a autorização no servidor. Os cadastros demonstrativos continuam separados no `localStorage` e não são enviados ao serviço de autenticação.
 
+Para as permissões por cargo, a resposta de sessão deve incluir `user.role` (ou `user.cargo`) com `Diretoria` ou `Professor`. Professores precisam receber também `user.classes` como uma lista dos nomes das turmas atribuídas (ou objetos com `className`, `name` ou `label`); sem turmas vinculadas, as ações de lançamento ficam indisponíveis. O filtro da interface não substitui a autorização da API: o backend deve verificar o cargo e a turma em cada operação.
+
 O protótipo de Notas e Faltas salva lançamentos no `localStorage`. O perfil da sessão pode fornecer `permissions: ["grades:approve", "grades:reopen"]` para exibir as ações de revisão e reabertura; como não existe API de lançamentos neste projeto, essas permissões e mudanças locais não são autorização segura nem trilha de auditoria confiável. Em produção, a API deve validar cada transição e reabertura no servidor e manter o histórico de revisão.
+
+## Perfil e notificações
+
+O menu do usuário abre **Meu Perfil**, onde o nome exibido, sexo e data de nascimento podem ser atualizados. Esses dados ficam no `localStorage` deste navegador e são associados ao e-mail da conta; a edição local do nome não atualiza o cadastro no servidor de autenticação.
+
+As notificações também são persistidas no `localStorage`. Elas são criadas por ações efetivas do sistema, como cadastro de aluno ou atividade, envio/revisão de notas e aprovação ou recusa de atividades. O ícone mostra a quantidade não lida, e a lista permite marcar notificações como lidas ou limpar o histórico local.
 
 ## Notas e situação acadêmica
 
