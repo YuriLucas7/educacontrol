@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import Login from './Login.jsx'
-import { authMode, restoreSession, signIn, signOut } from './authService.js'
-import './App.css'
+import Login from '../features/auth/Login.jsx'
+import { authMode, restoreSession, signIn, signOut } from '../services/authService.js'
 
 const initialStudents = [
   { id: 'student-sofia', name: 'Sofia Martins', email: 'sofia.martins@email.com', className: '9º A', initials: 'SM', color: 'coral' },

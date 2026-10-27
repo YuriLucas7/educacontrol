@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import './Login.css'
 
 function Login({ mode, initialError = '', onSignIn }) {
   const [email, setEmail] = useState('')

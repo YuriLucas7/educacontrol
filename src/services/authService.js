@@ -1,3 +1,4 @@
+// Mantém o contrato de autenticação isolado da interface.
 const configuredMode = import.meta.env.VITE_AUTH_MODE
 export const authMode = import.meta.env.DEV && configuredMode !== 'api' ? 'demo' : 'api'
 
