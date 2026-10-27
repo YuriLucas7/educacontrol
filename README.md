@@ -11,6 +11,20 @@ Currently, two official plugins are available:
 
 The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
+## Estrutura do código
+
+- `src/components`: componentes reutilizáveis da interface.
+- `src/components/layout`: componentes estruturais, como a barra lateral.
+- `src/components/grades`: tabelas, filtros e formulários de notas.
+- `src/components/students`: componentes relacionados aos alunos.
+- `src/pages`: telas completas, como o login.
+- `src/routes`: configuração da navegação disponível.
+- `src/hooks`: hooks compartilhados, incluindo persistência local.
+- `src/services`: comunicação com serviços externos.
+- `src/utils`: regras e funções puras reutilizáveis.
+- `src/config`: dados iniciais e configurações da aplicação.
+- `src/styles.css`: único arquivo de estilos e responsividade do projeto.
+
 ## Autenticação
 
 No desenvolvimento local, o modo padrão é `demo`. Há duas contas demonstrativas predefinidas no frontend:
@@ -23,8 +37,6 @@ No desenvolvimento local, o modo padrão é `demo`. Há duas contas demonstrativ
 As credenciais dessas duas contas são verificadas localmente. A professora recebe acesso demonstrativo às turmas existentes no protótipo (7º C, 8º A, 8º B e 9º A). Outros e-mails válidos ainda podem abrir uma sessão genérica de demonstração. Como o projeto não contém backend, essas contas e permissões não são autenticação segura: os dados de acesso estão no código cliente e as restrições de cargo valem apenas na interface. Use o modo demo somente para demonstração; não use essas credenciais nem os dados locais em produção. As contas não são gravadas no `localStorage` e não são duplicadas a cada acesso.
 
 O modo demo é desativado em builds de produção, independentemente das variáveis de ambiente. Em produção, o padrão é `api`. O backend precisa implementar:
-
-Em produção, o padrão é `api`. O backend precisa implementar:
 
 - `POST /api/auth/login`, recebendo `{ "email": "...", "password": "..." }` e retornando `{ "user": { "email": "...", "name": "..." } }`.
 - `GET /api/auth/session`, retornando o usuário da sessão ou HTTP 401.

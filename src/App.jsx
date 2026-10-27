@@ -1,399 +1,48 @@
 import { useEffect, useMemo, useState } from 'react'
-import Login from '../features/auth/Login.jsx'
-import { authMode, restoreSession, signIn, signOut } from '../services/authService.js'
+import Avatar from './components/Avatar.jsx'
+import Icon from './components/Icon.jsx'
+import MetricCard from './components/MetricCard.jsx'
+import Modal from './components/Modal.jsx'
+import SectionTitle from './components/SectionTitle.jsx'
+import AcademicSummaryTable from './components/grades/AcademicSummaryTable.jsx'
+import GradeEntryForm from './components/grades/GradeEntryForm.jsx'
+import GradeFilters from './components/grades/GradeFilters.jsx'
+import GradeTable from './components/grades/GradeTable.jsx'
+import Sidebar from './components/layout/Sidebar.jsx'
+import StudentForm from './components/students/StudentForm.jsx'
+import {
+  academicStatuses,
+  defaultAcademicPeriod,
+  initialActivities,
+  initialGradeEntries,
+  initialStudents,
+  profileSexOptions,
+  storageKeys,
+} from './config/appData.js'
+import usePersistentCollection from './hooks/usePersistentCollection.js'
+import LoginPage from './pages/LoginPage.jsx'
+import { authMode, restoreSession, signIn, signOut } from './services/authService.js'
+import { buildAcademicSummaries } from './utils/academic.js'
+import { formatDue, formatNotificationDate } from './utils/formatters.js'
+import { createId, profileStorageKey, restoreLocalProfile } from './utils/storage.js'
+import { calculateStudentAge, formatStudentBirthDate, normalizeRole, readAssignedClasses } from './utils/user.js'
 
-const initialStudents = [
-  { id: 'student-sofia', name: 'Sofia Martins', email: 'sofia.martins@email.com', className: '9º A', initials: 'SM', color: 'coral' },
-  { id: 'student-gabriel', name: 'Gabriel Costa', email: 'gabriel.costa@email.com', className: '8º B', initials: 'GC', color: 'blue' },
-  { id: 'student-beatriz', name: 'Beatriz Almeida', email: 'beatriz.almeida@email.com', className: '9º A', initials: 'BA', color: 'gold' },
-  { id: 'student-lucas', name: 'Lucas Ferreira', email: 'lucas.ferreira@email.com', className: '7º C', initials: 'LF', color: 'green' },
-  { id: 'student-mariana', name: 'Mariana Oliveira', email: 'mariana.oliveira@email.com', className: '8º A', initials: 'MO', color: 'lilac' },
-]
-
-const initialActivities = [
-  { id: 'activity-equations', title: 'Revisão de equações', subject: 'Matemática', className: '9º A', period: '2026 · 2º semestre', requiredAssessment: true, due: '2026-10-27T14:30', status: 'Pendente', icon: '∑', tone: 'lavender' },
-  { id: 'activity-reading', title: 'Leitura: capítulo 8', subject: 'Português', className: '8º B', period: '2026 · 2º semestre', requiredAssessment: true, due: '2026-10-27T16:00', status: 'Aprovada', icon: 'Aa', tone: 'mint' },
-  { id: 'activity-density', title: 'Experimento de densidade', subject: 'Ciências', className: '7º C', period: '2026 · 2º semestre', requiredAssessment: true, due: '2026-10-28T10:00', status: 'Pendente', icon: '◉', tone: 'peach' },
-  { id: 'activity-map', title: 'Mapa do Brasil', subject: 'Geografia', className: '9º A', period: '2026 · 2º semestre', requiredAssessment: false, due: '2026-10-28T09:00', status: 'Aprovada', icon: '⌖', tone: 'sky' },
-]
-
-const studentStorageKey = 'educontrol.students'
-const activityStorageKey = 'educontrol.activities'
-const gradeEntryStorageKey = 'educontrol.gradeEntries'
-const recoveryGradeStorageKey = 'educontrol.recoveryGrades'
-const notificationStorageKey = 'educontrol.notifications'
-const defaultAcademicPeriod = '2026 · 2º semestre'
-const academicStatuses = ['Em andamento', 'Aprovado', 'Recuperação', 'Reprovado']
-const profileSexOptions = [
-  { value: 'feminino', label: 'Feminino' },
-  { value: 'masculino', label: 'Masculino' },
-  { value: 'nao-binario', label: 'Não binário' },
-  { value: 'prefiro-nao-informar', label: 'Prefiro não informar' },
-]
-
-function createId() {
-  return globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`
-}
-
-function normalizeRole(value) {
-  return typeof value === 'string'
-    ? value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
-    : ''
-}
-
-function readAssignedClasses(user) {
-  const classes = user?.classes ?? user?.classNames ?? user?.turmas ?? user?.classrooms
-  if (!Array.isArray(classes)) return null
-  return [...new Set(classes.map((item) => {
-    if (typeof item === 'string') return item.trim()
-    if (item && typeof item === 'object') return String(item.className ?? item.name ?? item.label ?? '').trim()
-    return ''
-  }).filter(Boolean))]
-}
-
-function calculateStudentAge(birthDate, todayValue) {
-  if (!birthDate || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) return null
-  const [year, month, day] = birthDate.split('-').map(Number)
-  const leapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)
-  const daysInMonth = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-  if (month < 1 || month > 12 || day < 1 || day > daysInMonth[month - 1] || birthDate > todayValue) return null
-  const [todayYear, todayMonth, todayDay] = todayValue.split('-').map(Number)
-  let age = todayYear - year
-  if (todayMonth < month || (todayMonth === month && todayDay < day)) age -= 1
-  return age
-}
-
-function formatStudentBirthDate(birthDate) {
-  if (calculateStudentAge(birthDate, '9999-12-31') === null) return '—'
-  const [year, month, day] = birthDate.split('-')
-  return `${day}/${month}/${year}`
-}
-
-function profileStorageKey(email) {
-  return `educontrol.profile.${encodeURIComponent(email.trim().toLowerCase())}`
-}
-
-function restoreLocalProfile(session) {
-  const email = session?.user?.email
-  if (!email) return session
-
-  try {
-    const stored = window.localStorage.getItem(profileStorageKey(email))
-    if (!stored) return session
-    const profile = JSON.parse(stored)
-    if (!profile || typeof profile !== 'object' || Array.isArray(profile)) return session
-    const name = typeof profile.name === 'string' ? profile.name.trim() : ''
-    const sex = profileSexOptions.some((option) => option.value === profile.sex) ? profile.sex : ''
-    const birthDate = typeof profile.birthDate === 'string' ? profile.birthDate : ''
-    const parsedBirthDate = birthDate ? new Date(`${birthDate}T00:00:00Z`) : null
-    const validBirthDate = birthDate && /^\d{4}-\d{2}-\d{2}$/.test(birthDate)
-      && Number.isFinite(parsedBirthDate?.getTime())
-      && parsedBirthDate.toISOString().slice(0, 10) === birthDate
-    const localName = name.length >= 3 && name.length <= 100 ? name : session.user.name
-    return { ...session, user: { ...session.user, name: localName, sex, birthDate: validBirthDate ? birthDate : '' } }
-  } catch (error) {
-    console.error('Não foi possível carregar o perfil local.', error)
-    return session
-  }
-}
-
-function readCollection(key, fallback) {
-  try {
-    const stored = window.localStorage.getItem(key)
-    if (stored === null) return fallback
-    const collection = JSON.parse(stored)
-    if (!Array.isArray(collection)) return fallback
-    return collection.filter((item) => item && typeof item === 'object').map((item) => {
-      const defaults = key === activityStorageKey ? fallback.find((defaultItem) => defaultItem.id === item.id) : null
-      const needsActivityMetadataMigration = Boolean(defaults) && item.assessmentMetadataVersion !== 1
-      return {
-        ...item,
-        id: item.id ?? createId(),
-        ...(key === notificationStorageKey ? {
-          eventKey: typeof item.eventKey === 'string' ? item.eventKey : `legacy:${item.id ?? createId()}`,
-          title: typeof item.title === 'string' ? item.title : 'Notificação',
-          message: typeof item.message === 'string' ? item.message : '',
-          createdAt: typeof item.createdAt === 'string' ? item.createdAt : '',
-          read: item.read === true,
-        } : {}),
-        ...(key === activityStorageKey ? {
-          period: item.period || defaults?.period || defaultAcademicPeriod,
-          requiredAssessment: needsActivityMetadataMigration ? defaults.requiredAssessment === true : item.requiredAssessment === true,
-          assessmentMetadataVersion: 1,
-        } : {}),
-      }
-    })
-  } catch {
-    return fallback
-  }
-}
-
-function academicGroupKey(record) {
-  return JSON.stringify([record.studentId, record.className, record.subject, record.period])
-}
-
-function buildAcademicSummaries(gradeEntries, activities, students, recoveryGrades) {
-  const groups = new Map()
-  const addGroup = (studentId, className, subject, period) => {
-    const key = academicGroupKey({ studentId, className, subject, period })
-    if (!groups.has(key)) groups.set(key, { key, studentId, className, subject, period })
-  }
-
-  gradeEntries.forEach((entry) => addGroup(entry.studentId, entry.className, entry.subject, entry.period))
-  activities.filter((activity) => activity.requiredAssessment).forEach((activity) => {
-    students.filter((student) => student.className === activity.className).forEach((student) => addGroup(student.id, activity.className, activity.subject, activity.period || defaultAcademicPeriod))
-  })
-
-  return [...groups.values()].map((group) => {
-    const entries = gradeEntries.filter((entry) => academicGroupKey(entry) === group.key)
-    const requiredActivities = activities.filter((activity) => activity.requiredAssessment && activity.className === group.className && activity.subject === group.subject && (activity.period || defaultAcademicPeriod) === group.period)
-    const validEntries = entries.filter((entry) => entry.status !== 'Devolvido' && Number.isFinite(Number(entry.grade)) && entry.grade !== '' && entry.grade !== null)
-    const average = validEntries.length ? validEntries.reduce((total, entry) => total + Number(entry.grade), 0) / validEntries.length : null
-    const completedRequiredCount = requiredActivities.filter((activity) => entries.some((entry) => entry.activityId === activity.id && entry.status !== 'Devolvido' && Number.isFinite(Number(entry.grade)) && entry.grade !== '' && entry.grade !== null)).length
-    const pendingRequired = completedRequiredCount < requiredActivities.length
-    const situation = average === null || pendingRequired ? 'Em andamento' : average >= 7 ? 'Aprovado' : 'Recuperação'
-    const recovery = recoveryGrades.find((item) => item.key === group.key)
-    const totalAbsences = validEntries.reduce((total, entry) => total + (Number.isInteger(entry.absences) ? entry.absences : 0), 0)
-    return { ...group, entries, requiredCount: requiredActivities.length, completedRequiredCount, pendingRequired, validCount: validEntries.length, totalAbsences, average, situation, recoveryGrade: recovery?.grade ?? null }
-  })
-}
-
-function formatDue(value) {
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(value)) return value
-  return new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(value))
-}
-
-function formatNotificationDate(value) {
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return ''
-  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(date)
-}
-
-const initialGradeEntries = [
-  { id: 'grade-entry-sofia', studentId: 'student-sofia', className: '9º A', subject: 'Matemática', activityId: 'activity-equations', period: '2026 · 2º semestre', grade: 8.5, absences: 1, status: 'Pendente' },
-  { id: 'grade-entry-gabriel', studentId: 'student-gabriel', className: '8º B', subject: 'Português', activityId: 'activity-reading', period: '2026 · 2º semestre', grade: 7, absences: 2, status: 'Aprovado' },
-  { id: 'grade-entry-beatriz', studentId: 'student-beatriz', className: '9º A', subject: 'Geografia', activityId: 'activity-map', period: '2026 · 2º semestre', grade: 9.2, absences: 0, status: 'Devolvido', justification: 'Confira o total de faltas antes de reenviar.' },
-  { id: 'grade-entry-lucas', studentId: 'student-lucas', className: '7º C', subject: 'Ciências', activityId: 'activity-density', period: '2026 · 2º semestre', grade: 6.8, absences: 3, status: 'Rascunho' },
-]
-
-const gradeStatuses = ['Rascunho', 'Pendente', 'Aprovado', 'Devolvido']
-
-const navigation = [
-  { label: 'Painel', icon: 'grid' },
-  { label: 'Meu Perfil', icon: 'user' },
-  { label: 'Alunos', icon: 'users' },
-  { label: 'Atividades', icon: 'book' },
-  { label: 'Notas e Faltas', icon: 'chart' },
-  { label: 'Aprovações', icon: 'check' },
-]
-
-function Icon({ name, size = 18 }) {
-  const paths = {
-    grid: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
-    users: <><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></>,
-    book: <><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /></>,
-    chart: <><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-5 5" /></>,
-    check: <><path d="M9 11 12 14 22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></>,
-    user: <><path d="M20 21a8 8 0 0 0-16 0" /><circle cx="12" cy="8" r="4" /></>,
-    search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
-    plus: <><path d="M12 5v14M5 12h14" /></>,
-    bell: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></>,
-    arrow: <><path d="M7 17 17 7M7 7h10v10" /></>,
-    close: <><path d="m18 6-12 12M6 6l12 12" /></>,
-    edit: <><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" /></>,
-    trash: <><path d="M3 6h18" /><path d="M8 6V4h8v2M19 6l-1 14H6L5 6" /><path d="M10 11v5M14 11v5" /></>,
-    logout: <><path d="M10 17l5-5-5-5" /><path d="M15 12H3" /><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" /></>,
-  }
-  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>
-}
-
-function Avatar({ initials, color = 'blue', small = false }) {
-  return <span className={`avatar avatar-${color}${small ? ' avatar-small' : ''}`}>{initials}</span>
-}
-
-function MetricCard({ label, value, note, icon, tone, trend }) {
-  return (
-    <article className="metric-card">
-      <div className={`metric-icon ${tone}`}><Icon name={icon} size={19} /></div>
-      <p className="metric-label">{label}</p>
-      <div className="metric-bottom"><strong>{value}</strong><span className="metric-trend">{trend}</span></div>
-      <p className="metric-note">{note}</p>
-    </article>
-  )
-}
-
-function SectionTitle({ eyebrow, title, description, action }) {
-  return (
-    <div className="section-title">
-      <div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2><p className="section-description">{description}</p></div>
-      {action}
-    </div>
-  )
-}
-
-function GradeFilters({ filters, onChange, students, records, activities, statusOptions = gradeStatuses }) {
-  const classes = [...new Set([...students.map((student) => student.className), ...records.map((record) => record.className)])].sort()
-  const subjects = [...new Set([...activities.map((activity) => activity.subject), ...records.map((record) => record.subject)])].sort()
-
-  function updateFilter(event) {
-    onChange({ ...filters, [event.target.name]: event.target.value })
-  }
-
-  return (
-    <div className="grade-filters">
-      <label>Aluno<select name="studentId" value={filters.studentId} onChange={updateFilter}><option value="">Todos os alunos</option>{students.map((student) => <option key={student.id} value={student.id}>{student.name}</option>)}</select></label>
-      <label>Turma<select name="className" value={filters.className} onChange={updateFilter}><option value="">Todas as turmas</option>{classes.map((className) => <option key={className}>{className}</option>)}</select></label>
-      <label>Disciplina<select name="subject" value={filters.subject} onChange={updateFilter}><option value="">Todas as disciplinas</option>{subjects.map((subject) => <option key={subject}>{subject}</option>)}</select></label>
-      <label>Status<select name="status" value={filters.status} onChange={updateFilter}><option value="">Todos os status</option>{statusOptions.map((status) => <option key={status}>{status}</option>)}</select></label>
-    </div>
-  )
-}
-
-function GradeTable({ records, students, activities, canEdit, canApprove, canReopen, onEdit, onSubmit, onApprove, onReturn, onReopen }) {
-  return (
-    <div className="table-wrap"><table className="grade-table"><thead><tr><th>Aluno</th><th>Turma</th><th>Disciplina</th><th>Atividade</th><th>Período letivo</th><th>Nota</th><th>Faltas</th><th>Status</th><th>Ações</th></tr></thead><tbody>
-      {records.map((record) => {
-        const student = students.find((item) => item.id === record.studentId)
-        const activity = activities.find((item) => item.id === record.activityId)
-        const editable = record.status === 'Rascunho' || record.status === 'Devolvido'
-        return <tr key={record.id}>
-          <td>{student?.name ?? 'Aluno removido'}</td><td>{record.className}</td><td>{record.subject}</td><td>{activity?.title ?? 'Atividade removida'}</td><td>{record.period}</td><td><strong className="grade-value">{Number(record.grade).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}</strong></td><td>{record.absences}</td>
-          <td><span className={`status grade-status-${record.status.toLowerCase()}`}><i />{record.status}</span>{record.justification && <small className="grade-review-note">Devolvido: {record.justification}</small>}{record.reopenJustification && <small className="grade-review-note">Reaberto: {record.reopenJustification}</small>}</td>
-          <td><div className="grade-row-actions">
-            {editable && canEdit && <button className="text-action approve-action" type="button" onClick={() => onEdit(record)}>{record.status === 'Devolvido' ? 'Corrigir' : 'Editar'}</button>}
-            {editable && canEdit && <button className="text-action approve-action" type="button" onClick={() => onSubmit(record)}>Enviar</button>}
-            {record.status === 'Pendente' && canApprove && <><button className="text-action approve-action" type="button" onClick={() => onApprove(record)}>Aprovar</button><button className="text-action reject-action" type="button" onClick={() => onReturn(record)}>Devolver</button></>}
-            {record.status === 'Pendente' && !canApprove && <span className="locked-note">Aguardando revisor</span>}
-            {record.status === 'Aprovado' && canReopen && <button className="text-action reject-action" type="button" onClick={() => onReopen(record)}>Reabrir</button>}
-            {record.status === 'Aprovado' && !canReopen && <span className="locked-note">Bloqueado</span>}
-          </div></td>
-        </tr>
-      })}
-      {!records.length && <tr><td className="empty-cell" colSpan="9">Nenhum lançamento corresponde aos filtros.</td></tr>}
-    </tbody></table></div>
-  )
-}
-
-function AcademicSummaryTable({ summaries, students, onRecovery, canRecover }) {
-  return (
-    <div className="table-wrap"><table className="academic-summary-table"><thead><tr><th>Aluno</th><th>Turma</th><th>Disciplina</th><th>Período</th><th>Média atual</th><th>Faltas aprovadas</th><th>Avaliações obrigatórias</th><th>Situação acadêmica</th><th>Recuperação</th></tr></thead><tbody>
-      {summaries.map((summary) => {
-        const student = students.find((item) => item.id === summary.studentId)
-        const situationClass = summary.situation.toLowerCase().replaceAll(' ', '-')
-        return <tr key={summary.key}><td>{student?.name ?? 'Aluno removido'}</td><td>{summary.className}</td><td>{summary.subject}</td><td>{summary.period}</td><td>{summary.average === null ? '—' : summary.average.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 })}</td><td>{summary.totalAbsences}</td><td>{summary.completedRequiredCount} / {summary.requiredCount}{summary.pendingRequired && <small className="grade-review-note">Pendentes ou sem nota válida</small>}</td><td><span className={`status academic-status-${situationClass}`}><i />{summary.situation}</span></td><td>{summary.situation === 'Recuperação' ? <div className="recovery-cell">{summary.recoveryGrade === null ? <span>Não lançada</span> : <strong>{summary.recoveryGrade.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 })}</strong>}{canRecover && <button type="button" className="text-action approve-action" onClick={() => onRecovery(summary)}>{summary.recoveryGrade === null ? 'Lançar nota' : 'Atualizar'}</button>}</div> : '—'}</td></tr>
-      })}
-      {!summaries.length && <tr><td className="empty-cell" colSpan="9">Nenhum resultado corresponde aos filtros.</td></tr>}
-    </tbody></table></div>
-  )
-}
-
-function StudentForm({ student, todayValue, error, onSubmit, onCancel }) {
-  const [birthDate, setBirthDate] = useState(student?.birthDate ?? '')
-  const age = calculateStudentAge(birthDate, todayValue)
-  const sexOptions = [
-    { value: 'feminino', label: 'Feminino' },
-    { value: 'masculino', label: 'Masculino' },
-    { value: 'outro', label: 'Outro' },
-    { value: 'prefiro-nao-informar', label: 'Prefiro não informar' },
-  ]
-
-  return <form className="modal-form" onSubmit={onSubmit}>
-    <label>Nome completo<input name="name" defaultValue={student?.name ?? ''} placeholder="Ex.: Maria Silva" minLength="3" maxLength="100" autoComplete="name" required /></label>
-    <label>E-mail<input name="email" type="email" defaultValue={student?.email ?? ''} placeholder="aluno@email.com" maxLength="254" autoComplete="email" required /></label>
-    <label>Turma<select name="className" required defaultValue={student?.className ?? ''}><option value="" disabled>Selecione uma turma</option>{student?.className && !['7º C', '8º A', '8º B', '9º A'].includes(student.className) && <option>{student.className}</option>}<option>7º C</option><option>8º A</option><option>8º B</option><option>9º A</option></select></label>
-    <label>Data de nascimento<input name="birthDate" type="date" value={birthDate} max={todayValue} onChange={(event) => setBirthDate(event.target.value)} /></label>
-    <label>Idade<input type="text" value={age === null ? '—' : `${age} anos`} readOnly aria-label="Idade calculada" /></label>
-    <label>Sexo<select name="sex" defaultValue={student?.sex ?? ''}><option value="">Não informar</option>{sexOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
-    {error && <p className="form-error" role="alert">{error}</p>}
-    <div className="modal-actions"><button type="button" className="button button-quiet" onClick={onCancel}>Cancelar</button><button className="button button-primary" type="submit">{student ? 'Salvar alterações' : 'Cadastrar aluno'}</button></div>
-  </form>
-}
-
-function GradeEntryForm({ entry, students, activities, error, onSubmit, onCancel }) {
-  const classes = [...new Set([...students.map((student) => student.className), ...activities.map((activity) => activity.className)])].sort()
-  const subjects = [...new Set(activities.map((activity) => activity.subject))].sort()
-  const [selectedClass, setSelectedClass] = useState(entry?.className ?? '')
-  const [selectedSubject, setSelectedSubject] = useState(entry?.subject ?? '')
-  const [selectedPeriod, setSelectedPeriod] = useState(entry?.period ?? '')
-  const [selectedActivityId, setSelectedActivityId] = useState(entry?.activityId ?? '')
-  const activitiesForSelection = activities.filter((activity) => activity.subject === selectedSubject && activity.className === selectedClass)
-  const availablePeriods = [...new Set(activitiesForSelection.map((activity) => activity.period || defaultAcademicPeriod))]
-  const matchingActivities = activitiesForSelection.filter((activity) => (activity.period || defaultAcademicPeriod) === selectedPeriod)
-
-  function changeClass(event) {
-    const nextClass = event.target.value
-    setSelectedClass(nextClass)
-    const compatibleActivities = activities.filter((activity) => activity.subject === selectedSubject && activity.className === nextClass)
-    if (!compatibleActivities.some((activity) => (activity.period || defaultAcademicPeriod) === selectedPeriod)) {
-      setSelectedPeriod('')
-      setSelectedActivityId('')
-    } else if (!compatibleActivities.some((activity) => activity.id === selectedActivityId && (activity.period || defaultAcademicPeriod) === selectedPeriod)) {
-      setSelectedActivityId('')
-    }
-  }
-
-  function changeSubject(event) {
-    const nextSubject = event.target.value
-    setSelectedSubject(nextSubject)
-    const compatibleActivities = activities.filter((activity) => activity.subject === nextSubject && activity.className === selectedClass)
-    if (!compatibleActivities.some((activity) => (activity.period || defaultAcademicPeriod) === selectedPeriod)) {
-      setSelectedPeriod('')
-      setSelectedActivityId('')
-    } else if (!compatibleActivities.some((activity) => activity.id === selectedActivityId && (activity.period || defaultAcademicPeriod) === selectedPeriod)) {
-      setSelectedActivityId('')
-    }
-  }
-
-  function changePeriod(event) {
-    const nextPeriod = event.target.value
-    setSelectedPeriod(nextPeriod)
-    if (!activitiesForSelection.some((activity) => activity.id === selectedActivityId && (activity.period || defaultAcademicPeriod) === nextPeriod)) {
-      setSelectedActivityId('')
-    }
-  }
-
-  return (
-    <form className="modal-form grade-entry-form" onSubmit={onSubmit}>
-      <label>Aluno<select name="studentId" required defaultValue={entry?.studentId ?? ''}><option value="" disabled>Selecione um aluno</option>{students.map((student) => <option key={student.id} value={student.id}>{student.name}</option>)}</select></label>
-      <div className="grade-form-grid">
-        <label>Turma<select name="className" required value={selectedClass} onChange={changeClass}><option value="" disabled>Selecione</option>{classes.map((className) => <option key={className}>{className}</option>)}</select></label>
-        <label>Disciplina<select name="subject" required value={selectedSubject} onChange={changeSubject}><option value="" disabled>Selecione</option>{subjects.map((subject) => <option key={subject}>{subject}</option>)}</select></label>
-      </div>
-      <label>Período letivo<select name="period" required value={selectedPeriod} onChange={changePeriod} disabled={!activitiesForSelection.length}><option value="" disabled>{activitiesForSelection.length ? 'Selecione o período' : 'Selecione turma e disciplina'}</option>{availablePeriods.map((period) => <option key={period}>{period}</option>)}</select></label>
-      <label>Atividade<select name="activityId" required value={selectedActivityId} onChange={(event) => setSelectedActivityId(event.target.value)} disabled={!selectedPeriod}><option value="" disabled>{selectedPeriod ? matchingActivities.length ? 'Selecione uma atividade' : 'Nenhuma atividade para este período' : 'Selecione primeiro um período'}</option>{matchingActivities.map((activity) => <option key={activity.id} value={activity.id}>{activity.title}{activity.requiredAssessment ? ' · Obrigatória' : ''}</option>)}</select></label>
-      <div className="grade-form-grid">
-        <label>Nota (0 a 10)<input name="grade" type="number" min="0" max="10" step="0.01" defaultValue={entry?.grade ?? ''} required /></label>
-        <label>Quantidade de faltas<input name="absences" type="number" min="0" max="3650" step="1" defaultValue={entry?.absences ?? ''} required /></label>
-      </div>
-      {entry?.justification && <p className="grade-return-context"><strong>Motivo da devolução:</strong> {entry.justification}</p>}
-      {entry?.reopenJustification && <p className="grade-return-context"><strong>Motivo da reabertura:</strong> {entry.reopenJustification}</p>}
-      {error && <p className="form-error" role="alert">{error}</p>}
-      <div className="modal-actions grade-form-actions"><button type="button" className="button button-quiet" onClick={onCancel}>Cancelar</button><button type="submit" name="targetStatus" value="Rascunho" className="button button-quiet">Salvar rascunho</button><button type="submit" name="targetStatus" value="Pendente" className="button button-primary">Enviar para aprovação</button></div>
-    </form>
-  )
-}
-
-function Modal({ title, onClose, children }) {
-  return (
-    <div className="modal-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div className="modal-heading"><div><p className="eyebrow">EDUControl</p><h2 id="modal-title">{title}</h2></div><button className="icon-button" type="button" aria-label="Fechar" onClick={onClose}><Icon name="close" /></button></div>
-        {children}
-      </section>
-    </div>
-  )
-}
+const studentStorageKey = storageKeys.students
+const activityStorageKey = storageKeys.activities
+const gradeEntryStorageKey = storageKeys.gradeEntries
+const recoveryGradeStorageKey = storageKeys.recoveryGrades
+const notificationStorageKey = storageKeys.notifications
 
 function App() {
   const [auth, setAuth] = useState(null)
   const [authLoading, setAuthLoading] = useState(authMode !== 'demo')
   const [authError, setAuthError] = useState('')
   const [activePage, setActivePage] = useState('Painel')
-  const [students, setStudents] = useState(() => readCollection(studentStorageKey, initialStudents))
-  const [activities, setActivities] = useState(() => readCollection(activityStorageKey, initialActivities))
-  const [gradeEntries, setGradeEntries] = useState(() => readCollection(gradeEntryStorageKey, initialGradeEntries))
-  const [recoveryGrades, setRecoveryGrades] = useState(() => readCollection(recoveryGradeStorageKey, []))
-  const [notifications, setNotifications] = useState(() => readCollection(notificationStorageKey, []))
+  const [students, setStudents] = usePersistentCollection(studentStorageKey, initialStudents)
+  const [activities, setActivities] = usePersistentCollection(activityStorageKey, initialActivities)
+  const [gradeEntries, setGradeEntries] = usePersistentCollection(gradeEntryStorageKey, initialGradeEntries)
+  const [recoveryGrades, setRecoveryGrades] = usePersistentCollection(recoveryGradeStorageKey, [])
+  const [notifications, setNotifications] = usePersistentCollection(notificationStorageKey, [])
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [todayValue] = useState(() => {
     const today = new Date()
@@ -452,46 +101,6 @@ function App() {
       .finally(() => { if (active) setAuthLoading(false) })
     return () => { active = false }
   }, [])
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(studentStorageKey, JSON.stringify(students))
-    } catch {
-      return
-    }
-  }, [students])
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(activityStorageKey, JSON.stringify(activities))
-    } catch {
-      return
-    }
-  }, [activities])
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(gradeEntryStorageKey, JSON.stringify(gradeEntries))
-    } catch {
-      return
-    }
-  }, [gradeEntries])
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(recoveryGradeStorageKey, JSON.stringify(recoveryGrades))
-    } catch {
-      return
-    }
-  }, [recoveryGrades])
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(notificationStorageKey, JSON.stringify(notifications))
-    } catch (error) {
-      console.error('Não foi possível salvar as notificações.', error)
-    }
-  }, [notifications])
 
   function addNotification(eventKey, title, message) {
     setNotifications((current) => {
@@ -958,18 +567,12 @@ function App() {
   }
 
   if (authLoading) return <main className="auth-loading" role="status">Verificando sua sessão...</main>
-  if (!auth) return <Login mode={authMode} initialError={authError} onSignIn={handleSignIn} />
+  if (!auth) return <LoginPage mode={authMode} initialError={authError} onSignIn={handleSignIn} />
 
   return (
     <div className="app-shell">
       {sidebarOpen && <button className="mobile-scrim" aria-label="Fechar menu" onClick={() => setSidebarOpen(false)} />}
-      <aside className={`sidebar${sidebarOpen ? ' sidebar-open' : ''}`}>
-        <div className="brand"><div className="brand-mark"><span /><span /><span /></div><span>Edu<span className="brand-light">Control</span></span></div>
-        <div className="school-switcher"><div className="school-avatar">IP</div><div><strong>Instituto Primavera</strong><span>Unidade Centro</span></div><span className="switch-chevron">⌄</span></div>
-        <p className="nav-caption">MENU PRINCIPAL</p>
-        <nav className="sidebar-nav" aria-label="Navegação principal">{navigation.map((item) => <button key={item.label} className={`nav-link${activePage === item.label ? ' nav-link-active' : ''}`} onClick={() => changePage(item.label)}><Icon name={item.icon} size={18} /><span>{item.label}</span>{item.label === 'Aprovações' && pendingCount + pendingGradeCount > 0 && <span className="nav-count">{pendingCount + pendingGradeCount}</span>}</button>)}</nav>
-        <div className="sidebar-footer"><div className="help-box"><div className="help-icon">?</div><strong>Precisa de ajuda?</strong><span>Acesse nossa central de suporte.</span><button>Falar com suporte <Icon name="arrow" size={14} /></button></div><div className="profile-row"><button type="button" className="profile-link" onClick={() => changePage('Meu Perfil')}><Avatar initials={accountInitials} color="profile" /><span className="profile-details"><strong>{accountName}</strong><small>{auth.demo ? `Demonstração · ${auth.user?.role || 'Acesso geral'}` : 'Conta institucional'}</small></span></button><button type="button" aria-label="Sair da conta" title="Sair da conta" className="profile-menu" onClick={handleSignOut}><Icon name="logout" size={16} /></button></div></div>
-      </aside>
+      <Sidebar accountInitials={accountInitials} accountName={accountName} activePage={activePage} auth={auth} isOpen={sidebarOpen} onChangePage={changePage} onSignOut={handleSignOut} pendingCount={pendingCount + pendingGradeCount} />
 
       <main className="main-area">
         <header className="topbar"><div className="topbar-left"><button className="mobile-menu icon-button" aria-label="Abrir menu" onClick={() => setSidebarOpen(true)}><span className="hamburger"><i /><i /><i /></span></button><span className="breadcrumb">Escola <b>/</b> <strong>{activePage}</strong></span></div><div className="topbar-actions"><label className="global-search"><Icon name="search" size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar aluno..." aria-label="Buscar aluno" /></label><div className="notification-wrapper"><button type="button" className="notification-button" aria-label={`Notificações${unreadNotificationCount ? `, ${unreadNotificationCount} não lidas` : ''}`} aria-expanded={notificationsOpen} onClick={() => setNotificationsOpen((open) => !open)}><Icon name="bell" size={19} />{unreadNotificationCount > 0 && <span className="notification-badge">{unreadNotificationCount > 99 ? '99+' : unreadNotificationCount}</span>}</button>{notificationsOpen && renderNotifications()}</div><div className="topbar-divider" /><div className="topbar-date"><span>Hoje</span><strong>27 out, 2026</strong></div></div></header>

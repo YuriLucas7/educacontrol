@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function Login({ mode, initialError = '', onSignIn }) {
+function LoginPage({ mode, initialError = '', onSignIn }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -65,4 +65,4 @@ function Login({ mode, initialError = '', onSignIn }) {
   )
 }
 
-export default Login
+export default LoginPage
