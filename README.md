@@ -24,6 +24,10 @@ The React Compiler is not enabled on this template because of its impact on dev 
 - `src/utils`: regras e funções puras reutilizáveis.
 - `src/config`: dados iniciais e configurações da aplicação.
 - `src/styles.css`: único arquivo de estilos e responsividade do projeto.
+- `public/icons.svg`: sprite com os ícones usados pela interface.
+- `public/mocks`: dados públicos de demonstração em arquivos `.txt` com JSON válido e objeto raiz nomeado.
+
+Os mocks são separados por domínio: alunos, atividades, notas e faltas, recuperações, notificações, turmas e usuários. Eles são públicos e servem apenas para desenvolvimento; não armazene credenciais ou dados reais nessa pasta.
 
 ## Autenticação
 

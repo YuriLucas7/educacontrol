@@ -1,25 +1,10 @@
+import { loadMockCollection } from './mockService.js'
+
 // Mantém o contrato de autenticação isolado da interface.
 const configuredMode = import.meta.env.VITE_AUTH_MODE
 export const authMode = import.meta.env.DEV && configuredMode !== 'api' ? 'demo' : 'api'
 
 const apiBaseUrl = (import.meta.env.VITE_AUTH_API_URL || '').replace(/\/$/, '')
-
-const demoUsers = [
-  {
-    email: 'diretora@email.com.br',
-    password: '12345678',
-    name: 'Diretora',
-    role: 'Diretora',
-    permissions: ['grades:approve', 'grades:reopen'],
-  },
-  {
-    email: 'professora@email.com.br',
-    password: '12345678',
-    name: 'Professora',
-    role: 'Professora',
-    classes: ['7º C', '8º A', '8º B', '9º A'],
-  },
-]
 
 async function request(path, options = {}, allowUnauthorized = false) {
   let response
@@ -54,17 +39,18 @@ async function request(path, options = {}, allowUnauthorized = false) {
 export async function signIn({ email, password }) {
   if (authMode === 'demo') {
     const normalizedEmail = email.trim().toLowerCase()
+    const demoUsers = await loadMockCollection('usuarios', 'usuarios')
     const demoUser = demoUsers.find((user) => user.email === normalizedEmail)
-    if (demoUser && demoUser.password !== password) {
+    if (demoUser && demoUser.senha !== password) {
       throw new Error('E-mail ou senha incorretos.')
     }
     if (demoUser) {
       const user = {
         email: demoUser.email,
-        name: demoUser.name,
-        role: demoUser.role,
-        ...(demoUser.permissions ? { permissions: demoUser.permissions } : {}),
-        ...(demoUser.classes ? { classes: demoUser.classes } : {}),
+        name: demoUser.nome,
+        role: demoUser.cargo,
+        ...(demoUser.permissoes ? { permissions: demoUser.permissoes } : {}),
+        ...(demoUser.turmas ? { classes: demoUser.turmas } : {}),
       }
       return { user, demo: true }
     }

@@ -1,0 +1,8 @@
+{
+  "turmas": [
+    { "id": "class-7c", "nome": "7º C", "ano": 7, "identificador": "C", "ativa": true },
+    { "id": "class-8a", "nome": "8º A", "ano": 8, "identificador": "A", "ativa": true },
+    { "id": "class-8b", "nome": "8º B", "ano": 8, "identificador": "B", "ativa": true },
+    { "id": "class-9a", "nome": "9º A", "ano": 9, "identificador": "A", "ativa": true }
+  ]
+}

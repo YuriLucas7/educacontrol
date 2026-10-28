@@ -1,0 +1,9 @@
+{
+  "alunos": [
+    { "id": "student-sofia", "nome": "Sofia Martins", "email": "sofia.martins@email.com", "turma": "9º A", "iniciais": "SM", "cor": "coral", "dataNascimento": "2011-03-14", "sexo": "feminino", "situacao": "Matriculado" },
+    { "id": "student-gabriel", "nome": "Gabriel Costa", "email": "gabriel.costa@email.com", "turma": "8º B", "iniciais": "GC", "cor": "blue", "dataNascimento": "2012-07-22", "sexo": "masculino", "situacao": "Matriculado" },
+    { "id": "student-beatriz", "nome": "Beatriz Almeida", "email": "beatriz.almeida@email.com", "turma": "9º A", "iniciais": "BA", "cor": "gold", "dataNascimento": "2011-11-08", "sexo": "feminino", "situacao": "Matriculado" },
+    { "id": "student-lucas", "nome": "Lucas Ferreira", "email": "lucas.ferreira@email.com", "turma": "7º C", "iniciais": "LF", "cor": "green", "dataNascimento": "2013-01-30", "sexo": "masculino", "situacao": "Matriculado" },
+    { "id": "student-mariana", "nome": "Mariana Oliveira", "email": "mariana.oliveira@email.com", "turma": "8º A", "iniciais": "MO", "cor": "lilac", "dataNascimento": "2012-05-19", "sexo": "feminino", "situacao": "Matriculado" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "atividades": [
+    { "id": "activity-equations", "titulo": "Revisão de equações", "disciplina": "Matemática", "turma": "9º A", "periodo": "2026 · 2º semestre", "avaliacaoObrigatoria": true, "prazo": "2026-10-27T14:30:00-03:00", "status": "Pendente", "icone": "∑", "tom": "lavender" },
+    { "id": "activity-reading", "titulo": "Leitura: capítulo 8", "disciplina": "Português", "turma": "8º B", "periodo": "2026 · 2º semestre", "avaliacaoObrigatoria": true, "prazo": "2026-10-27T16:00:00-03:00", "status": "Aprovada", "icone": "Aa", "tom": "mint" },
+    { "id": "activity-density", "titulo": "Experimento de densidade", "disciplina": "Ciências", "turma": "7º C", "periodo": "2026 · 2º semestre", "avaliacaoObrigatoria": true, "prazo": "2026-10-28T10:00:00-03:00", "status": "Pendente", "icone": "◉", "tom": "peach" },
+    { "id": "activity-map", "titulo": "Mapa do Brasil", "disciplina": "Geografia", "turma": "9º A", "periodo": "2026 · 2º semestre", "avaliacaoObrigatoria": false, "prazo": "2026-10-28T09:00:00-03:00", "status": "Aprovada", "icone": "⌖", "tom": "sky" }
+  ]
+}

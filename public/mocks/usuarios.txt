@@ -1,0 +1,20 @@
+{
+  "usuarios": [
+    {
+      "id": "user-director-demo",
+      "email": "diretora@email.com.br",
+      "senha": "12345678",
+      "nome": "Diretora",
+      "cargo": "Diretora",
+      "permissoes": ["grades:approve", "grades:reopen"]
+    },
+    {
+      "id": "user-teacher-demo",
+      "email": "professora@email.com.br",
+      "senha": "12345678",
+      "nome": "Professora",
+      "cargo": "Professora",
+      "turmas": ["7º C", "8º A", "8º B", "9º A"]
+    }
+  ]
+}
