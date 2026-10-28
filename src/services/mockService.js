@@ -16,6 +16,7 @@ export async function loadMockCollection(fileName, rootKey) {
   }
 
   const collection = payload?.[rootKey]
-  if (!Array.isArray(collection)) throw new Error(`O mock ${fileName} não contém o objeto ${rootKey}.`)
+  if (!Array.isArray(collection))
+    throw new Error(`O mock ${fileName} não contém o objeto ${rootKey}.`)
   return collection
 }

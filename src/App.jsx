@@ -50,8 +50,12 @@ export default function App() {
     addNotification: notifications.addNotification,
   })
 
-  const pendingCount = school.visibleActivities.filter((activity) => activity.status === 'Pendente').length
-  const approvedCount = school.visibleActivities.filter((activity) => activity.status === 'Aprovada').length
+  const pendingCount = school.visibleActivities.filter(
+    (activity) => activity.status === 'Pendente',
+  ).length
+  const approvedCount = school.visibleActivities.filter(
+    (activity) => activity.status === 'Aprovada',
+  ).length
   const permissions = {
     canManageActivities: school.canManageActivities,
     canEnterGrades: school.canEnterGrades,
@@ -91,38 +95,177 @@ export default function App() {
     }
   }
 
-  if (authSession.authLoading) return <main className="auth-loading" role="status">Verificando sua sessão...</main>
-  if (!authSession.auth) return <LoginPage mode={authSession.authMode} initialError={authSession.authError} onSignIn={authSession.handleSignIn} />
-
-  return <div className="app-shell">
-    {sidebarOpen && <button className="mobile-scrim" aria-label="Fechar menu" onClick={() => setSidebarOpen(false)} />}
-    <Sidebar accountInitials={authSession.accountInitials} accountName={authSession.accountName} activePage={activePage} auth={authSession.auth} isOpen={sidebarOpen} onChangePage={changePage} onSignOut={handleSignOut} pendingCount={pendingCount + gradebook.pendingGradeCount} />
-    <main className="main-area">
-      <AppHeader
-        activePage={activePage}
-        search={search}
-        onSearch={setSearch}
-        onOpenMenu={() => setSidebarOpen(true)}
-        notificationsOpen={notifications.notificationsOpen}
-        onToggleNotifications={() => notifications.setNotificationsOpen((open) => !open)}
-        unreadCount={notifications.unreadCount}
-        notificationPanel={<NotificationPanel notifications={notifications.notifications} unreadCount={notifications.unreadCount} onRead={notifications.markAsRead} onReadAll={notifications.markAllAsRead} onClear={notifications.clear} />}
+  if (authSession.authLoading)
+    return (
+      <main className="auth-loading" role="status">
+        Verificando sua sessão...
+      </main>
+    )
+  if (!authSession.auth)
+    return (
+      <LoginPage
+        mode={authSession.authMode}
+        initialError={authSession.authError}
+        onSignIn={authSession.handleSignIn}
       />
-      <div className="page-content">
-        {authSession.auth.demo && <p className="demo-session-notice" role="note"><strong>Modo de demonstração:</strong> a verificação de credenciais ocorre no frontend e não protege dados. Conecte o backend de autenticação antes de usar em produção.</p>}
-        {authSession.authError && <p className="auth-session-error" role="alert">{authSession.authError}</p>}
-        {activePage === 'Painel' && <DashboardPage accountName={authSession.accountName} students={school.visibleStudents} activities={school.visibleActivities} todayValue={todayValue} pendingCount={pendingCount} pendingGradeCount={gradebook.pendingGradeCount} approvedCount={approvedCount} canManageStudents={school.canManageStudents} onEditStudent={school.openStudentForm} onDeleteStudent={school.deleteStudent} onChangePage={changePage} />}
-        {activePage === 'Alunos' && <StudentsPage students={school.filteredStudents} totalCount={school.visibleStudents.length} todayValue={todayValue} search={search} onSearch={setSearch} canManage={school.canManageStudents} onCreate={() => school.openStudentForm()} onEdit={school.openStudentForm} onDelete={school.deleteStudent} />}
-        {activePage === 'Atividades' && <ActivitiesPage activities={school.visibleActivities} canManage={school.canManageActivities} isProfessor={authSession.isProfessor} availableClasses={school.availableClasses} onCreate={() => school.openActivityForm()} onEdit={school.openActivityForm} onDelete={school.deleteActivity} />}
-        {activePage === 'Notas e Faltas' && <GradesPage data={{ students: school.visibleStudents, activities: school.visibleActivities, gradeEntries: gradebook.visibleGradeEntries, filteredGradeEntries: gradebook.filteredGradeEntries, academicSummaries: gradebook.filteredAcademicSummaries, pendingGradeCount: gradebook.pendingGradeCount, availableClasses: school.availableClasses, isProfessor: authSession.isProfessor }} filters={filters} permissions={permissions} actions={actions} />}
-        {activePage === 'Aprovações' && <ApprovalsPage approvalTab={approvalTab} onTabChange={setApprovalTab} data={{ students: school.visibleStudents, activities: school.visibleActivities, gradeEntries: gradebook.visibleGradeEntries, filteredGradeEntries: gradebook.filteredGradeEntries, pendingCount, pendingGradeCount: gradebook.pendingGradeCount, isProfessor: authSession.isProfessor }} filters={filters} permissions={permissions} actions={actions} />}
-        {activePage === 'Meu Perfil' && <ProfilePage user={authSession.auth.user} todayValue={todayValue} feedback={authSession.profileFeedback} onSubmit={authSession.saveProfile} />}
-      </div>
-    </main>
-    <AppModals
-      state={modalState}
-      data={{ todayValue, availableClasses: school.availableClasses, students: school.visibleStudents, activities: school.visibleActivities }}
-      actions={{ closeModal: modalState.closeModal, addStudent: school.addStudent, addActivity: school.addActivity, submitGradeEntry: gradebook.submitGradeEntry, approveGrade: gradebook.approveGrade, returnGrade: gradebook.returnGrade, reopenGrade: gradebook.reopenGrade, saveRecoveryGrade: gradebook.saveRecoveryGrade }}
-    />
-  </div>
+    )
+
+  return (
+    <div className="app-shell">
+      {sidebarOpen && (
+        <button
+          className="mobile-scrim"
+          aria-label="Fechar menu"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+      <Sidebar
+        accountInitials={authSession.accountInitials}
+        accountName={authSession.accountName}
+        activePage={activePage}
+        auth={authSession.auth}
+        isOpen={sidebarOpen}
+        onChangePage={changePage}
+        onSignOut={handleSignOut}
+        pendingCount={pendingCount + gradebook.pendingGradeCount}
+      />
+      <main className="main-area">
+        <AppHeader
+          activePage={activePage}
+          search={search}
+          onSearch={setSearch}
+          onOpenMenu={() => setSidebarOpen(true)}
+          notificationsOpen={notifications.notificationsOpen}
+          onToggleNotifications={() =>
+            notifications.setNotificationsOpen((open) => !open)
+          }
+          unreadCount={notifications.unreadCount}
+          notificationPanel={
+            <NotificationPanel
+              notifications={notifications.notifications}
+              unreadCount={notifications.unreadCount}
+              onRead={notifications.markAsRead}
+              onReadAll={notifications.markAllAsRead}
+              onClear={notifications.clear}
+            />
+          }
+        />
+        <div className="page-content">
+          {authSession.auth.demo && (
+            <p className="demo-session-notice" role="note">
+              <strong>Modo de demonstração:</strong> a verificação de
+              credenciais ocorre no frontend e não protege dados. Conecte o
+              backend de autenticação antes de usar em produção.
+            </p>
+          )}
+          {authSession.authError && (
+            <p className="auth-session-error" role="alert">
+              {authSession.authError}
+            </p>
+          )}
+          {activePage === 'Painel' && (
+            <DashboardPage
+              accountName={authSession.accountName}
+              students={school.visibleStudents}
+              activities={school.visibleActivities}
+              todayValue={todayValue}
+              pendingCount={pendingCount}
+              pendingGradeCount={gradebook.pendingGradeCount}
+              approvedCount={approvedCount}
+              canManageStudents={school.canManageStudents}
+              onEditStudent={school.openStudentForm}
+              onDeleteStudent={school.deleteStudent}
+              onChangePage={changePage}
+            />
+          )}
+          {activePage === 'Alunos' && (
+            <StudentsPage
+              students={school.filteredStudents}
+              totalCount={school.visibleStudents.length}
+              todayValue={todayValue}
+              search={search}
+              onSearch={setSearch}
+              canManage={school.canManageStudents}
+              onCreate={() => school.openStudentForm()}
+              onEdit={school.openStudentForm}
+              onDelete={school.deleteStudent}
+            />
+          )}
+          {activePage === 'Atividades' && (
+            <ActivitiesPage
+              activities={school.visibleActivities}
+              canManage={school.canManageActivities}
+              isProfessor={authSession.isProfessor}
+              availableClasses={school.availableClasses}
+              onCreate={() => school.openActivityForm()}
+              onEdit={school.openActivityForm}
+              onDelete={school.deleteActivity}
+            />
+          )}
+          {activePage === 'Notas e Faltas' && (
+            <GradesPage
+              data={{
+                students: school.visibleStudents,
+                activities: school.visibleActivities,
+                gradeEntries: gradebook.visibleGradeEntries,
+                filteredGradeEntries: gradebook.filteredGradeEntries,
+                academicSummaries: gradebook.filteredAcademicSummaries,
+                pendingGradeCount: gradebook.pendingGradeCount,
+                availableClasses: school.availableClasses,
+                isProfessor: authSession.isProfessor,
+              }}
+              filters={filters}
+              permissions={permissions}
+              actions={actions}
+            />
+          )}
+          {activePage === 'Aprovações' && (
+            <ApprovalsPage
+              approvalTab={approvalTab}
+              onTabChange={setApprovalTab}
+              data={{
+                students: school.visibleStudents,
+                activities: school.visibleActivities,
+                gradeEntries: gradebook.visibleGradeEntries,
+                filteredGradeEntries: gradebook.filteredGradeEntries,
+                pendingCount,
+                pendingGradeCount: gradebook.pendingGradeCount,
+                isProfessor: authSession.isProfessor,
+              }}
+              filters={filters}
+              permissions={permissions}
+              actions={actions}
+            />
+          )}
+          {activePage === 'Meu Perfil' && (
+            <ProfilePage
+              user={authSession.auth.user}
+              todayValue={todayValue}
+              feedback={authSession.profileFeedback}
+              onSubmit={authSession.saveProfile}
+            />
+          )}
+        </div>
+      </main>
+      <AppModals
+        state={modalState}
+        data={{
+          todayValue,
+          availableClasses: school.availableClasses,
+          students: school.visibleStudents,
+          activities: school.visibleActivities,
+        }}
+        actions={{
+          closeModal: modalState.closeModal,
+          addStudent: school.addStudent,
+          addActivity: school.addActivity,
+          submitGradeEntry: gradebook.submitGradeEntry,
+          approveGrade: gradebook.approveGrade,
+          returnGrade: gradebook.returnGrade,
+          reopenGrade: gradebook.reopenGrade,
+          saveRecoveryGrade: gradebook.saveRecoveryGrade,
+        }}
+      />
+    </div>
+  )
 }

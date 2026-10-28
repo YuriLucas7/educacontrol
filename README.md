@@ -33,9 +33,9 @@ Os mocks são separados por domínio: alunos, atividades, notas e faltas, recupe
 
 No desenvolvimento local, o modo padrão é `demo`. Há duas contas demonstrativas predefinidas no frontend:
 
-| E-mail | Senha | Cargo |
-|---|---|---|
-| `diretora@email.com.br` | `12345678` | Diretora |
+| E-mail                    | Senha      | Cargo      |
+| ------------------------- | ---------- | ---------- |
+| `diretora@email.com.br`   | `12345678` | Diretora   |
 | `professora@email.com.br` | `12345678` | Professora |
 
 As credenciais dessas duas contas são verificadas localmente. A professora recebe acesso demonstrativo às turmas existentes no protótipo (7º C, 8º A, 8º B e 9º A). Outros e-mails válidos ainda podem abrir uma sessão genérica de demonstração. Como o projeto não contém backend, essas contas e permissões não são autenticação segura: os dados de acesso estão no código cliente e as restrições de cargo valem apenas na interface. Use o modo demo somente para demonstração; não use essas credenciais nem os dados locais em produção. As contas não são gravadas no `localStorage` e não são duplicadas a cada acesso.

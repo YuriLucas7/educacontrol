@@ -50,7 +50,19 @@ export default function useModalState() {
   }
 
   return {
-    modal, studentToEdit, activityToEdit, gradeToEdit, gradeToReview, summaryToRecover, formError,
-    setFormError, closeModal, openStudentForm, openActivityForm, openGradeForm, openGradeReview, openRecoveryForm,
+    modal,
+    studentToEdit,
+    activityToEdit,
+    gradeToEdit,
+    gradeToReview,
+    summaryToRecover,
+    formError,
+    setFormError,
+    closeModal,
+    openStudentForm,
+    openActivityForm,
+    openGradeForm,
+    openGradeReview,
+    openRecoveryForm,
   }
 }

@@ -2,7 +2,8 @@ import { loadMockCollection } from './mockService.js'
 
 // Mantém o contrato de autenticação isolado da interface.
 const configuredMode = import.meta.env.VITE_AUTH_MODE
-export const authMode = import.meta.env.DEV && configuredMode !== 'api' ? 'demo' : 'api'
+export const authMode =
+  import.meta.env.DEV && configuredMode !== 'api' ? 'demo' : 'api'
 
 const apiBaseUrl = (import.meta.env.VITE_AUTH_API_URL || '').replace(/\/$/, '')
 
@@ -31,7 +32,10 @@ async function request(path, options = {}, allowUnauthorized = false) {
   }
 
   if (!response.ok) {
-    throw new Error(payload?.message || 'Não foi possível autenticar. Verifique seus dados e tente novamente.')
+    throw new Error(
+      payload?.message ||
+        'Não foi possível autenticar. Verifique seus dados e tente novamente.',
+    )
   }
   return payload
 }
@@ -55,7 +59,10 @@ export async function signIn({ email, password }) {
       return { user, demo: true }
     }
 
-    const name = normalizedEmail.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase())
+    const name = normalizedEmail
+      .split('@')[0]
+      .replace(/[._-]+/g, ' ')
+      .replace(/\b\w/g, (letter) => letter.toUpperCase())
     return { user: { email: normalizedEmail, name }, demo: true }
   }
 
@@ -63,7 +70,8 @@ export async function signIn({ email, password }) {
     method: 'POST',
     body: JSON.stringify({ email, password }),
   })
-  if (!payload?.user?.email) throw new Error('Resposta de autenticação sem usuário válido.')
+  if (!payload?.user?.email)
+    throw new Error('Resposta de autenticação sem usuário válido.')
   return { user: payload.user, demo: false }
 }
 

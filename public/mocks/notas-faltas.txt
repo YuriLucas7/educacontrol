@@ -1,8 +1,49 @@
 {
   "lancamentos": [
-    { "id": "grade-entry-sofia", "alunoId": "student-sofia", "turma": "9º A", "disciplina": "Matemática", "atividadeId": "activity-equations", "periodo": "2026 · 2º semestre", "nota": 8.5, "faltas": 1, "status": "Pendente" },
-    { "id": "grade-entry-gabriel", "alunoId": "student-gabriel", "turma": "8º B", "disciplina": "Português", "atividadeId": "activity-reading", "periodo": "2026 · 2º semestre", "nota": 7, "faltas": 2, "status": "Aprovado" },
-    { "id": "grade-entry-beatriz", "alunoId": "student-beatriz", "turma": "9º A", "disciplina": "Geografia", "atividadeId": "activity-map", "periodo": "2026 · 2º semestre", "nota": 9.2, "faltas": 0, "status": "Devolvido", "justificativa": "Confira o total de faltas antes de reenviar." },
-    { "id": "grade-entry-lucas", "alunoId": "student-lucas", "turma": "7º C", "disciplina": "Ciências", "atividadeId": "activity-density", "periodo": "2026 · 2º semestre", "nota": 6.8, "faltas": 3, "status": "Rascunho" }
+    {
+      "id": "grade-entry-sofia",
+      "alunoId": "student-sofia",
+      "turma": "9º A",
+      "disciplina": "Matemática",
+      "atividadeId": "activity-equations",
+      "periodo": "2026 · 2º semestre",
+      "nota": 8.5,
+      "faltas": 1,
+      "status": "Pendente"
+    },
+    {
+      "id": "grade-entry-gabriel",
+      "alunoId": "student-gabriel",
+      "turma": "8º B",
+      "disciplina": "Português",
+      "atividadeId": "activity-reading",
+      "periodo": "2026 · 2º semestre",
+      "nota": 7,
+      "faltas": 2,
+      "status": "Aprovado"
+    },
+    {
+      "id": "grade-entry-beatriz",
+      "alunoId": "student-beatriz",
+      "turma": "9º A",
+      "disciplina": "Geografia",
+      "atividadeId": "activity-map",
+      "periodo": "2026 · 2º semestre",
+      "nota": 9.2,
+      "faltas": 0,
+      "status": "Devolvido",
+      "justificativa": "Confira o total de faltas antes de reenviar."
+    },
+    {
+      "id": "grade-entry-lucas",
+      "alunoId": "student-lucas",
+      "turma": "7º C",
+      "disciplina": "Ciências",
+      "atividadeId": "activity-density",
+      "periodo": "2026 · 2º semestre",
+      "nota": 6.8,
+      "faltas": 3,
+      "status": "Rascunho"
+    }
   ]
 }
