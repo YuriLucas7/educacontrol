@@ -26,6 +26,7 @@ export default function App() {
   const [activePage, setActivePage] = useState('Painel')
   const [search, setSearch] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [approvalTab, setApprovalTab] = useState('grades')
   const [todayValue] = useState(getTodayValue)
   const authSession = useAuthSession()
@@ -111,7 +112,7 @@ export default function App() {
     )
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${sidebarCollapsed ? ' sidebar-collapsed' : ''}`}>
       {sidebarOpen && (
         <button
           className="mobile-scrim"
@@ -125,7 +126,10 @@ export default function App() {
         activePage={activePage}
         auth={authSession.auth}
         isOpen={sidebarOpen}
+        isCollapsed={sidebarCollapsed}
         onChangePage={changePage}
+        onClose={() => setSidebarOpen(false)}
+        onToggleCollapsed={() => setSidebarCollapsed((collapsed) => !collapsed)}
         onSignOut={handleSignOut}
         pendingCount={pendingCount + gradebook.pendingGradeCount}
       />

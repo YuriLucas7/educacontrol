@@ -8,12 +8,38 @@ export default function Sidebar({
   activePage,
   auth,
   isOpen,
+  isCollapsed,
   onChangePage,
+  onClose,
+  onToggleCollapsed,
   onSignOut,
   pendingCount,
 }) {
   return (
-    <aside className={`sidebar${isOpen ? ' sidebar-open' : ''}`}>
+    <aside
+      className={`sidebar${isOpen ? ' sidebar-open' : ''}`}
+      aria-label="Menu lateral"
+    >
+      <button
+        type="button"
+        className="sidebar-toggle"
+        aria-label={
+          isCollapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'
+        }
+        title={isCollapsed ? 'Expandir menu' : 'Recolher menu'}
+        aria-pressed={isCollapsed}
+        onClick={onToggleCollapsed}
+      >
+        <Icon name={isCollapsed ? 'chevron-right' : 'chevron-left'} size={15} />
+      </button>
+      <button
+        type="button"
+        className="sidebar-mobile-close"
+        aria-label="Fechar menu lateral"
+        onClick={onClose}
+      >
+        <Icon name="close" size={18} />
+      </button>
       <div className="brand">
         <div className="brand-mark">
           <span />
@@ -38,6 +64,8 @@ export default function Sidebar({
           <button
             key={item.label}
             className={`nav-link${activePage === item.label ? ' nav-link-active' : ''}`}
+            title={isCollapsed ? item.label : undefined}
+            aria-current={activePage === item.label ? 'page' : undefined}
             onClick={() => onChangePage(item.label)}
           >
             <Icon name={item.icon} size={18} />
