@@ -25,10 +25,10 @@ export default function Sidebar({
         </span>
       </div>
       <div className="school-switcher">
-        <div className="school-avatar">IP</div>
+        <div className="school-avatar">U</div>
         <div>
-          <strong>Una Bom Despacho</strong>
-          <span>Unidade Centro</span>
+          <strong>Una</strong>
+          <span>Unidade Bom Despacho</span>
         </div>
         <span className="switch-chevron">⌄</span>
       </div>
