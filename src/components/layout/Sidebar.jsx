@@ -27,7 +27,7 @@ export default function Sidebar({
       <div className="school-switcher">
         <div className="school-avatar">IP</div>
         <div>
-          <strong>Instituto Primavera</strong>
+          <strong>Una Bom Despacho</strong>
           <span>Unidade Centro</span>
         </div>
         <span className="switch-chevron">⌄</span>

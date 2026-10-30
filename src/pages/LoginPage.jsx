@@ -61,7 +61,7 @@ function LoginPage({ mode, initialError = '', onSignIn }) {
           <div className="login-school-note">
             <span className="school-avatar">IP</span>
             <span>
-              <strong>Instituto Primavera</strong>
+              <strong>Una Bom Despacho</strong>
               <small>Uma comunidade que aprende junto</small>
             </span>
           </div>
