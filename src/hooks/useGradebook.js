@@ -8,11 +8,12 @@ import { buildAcademicSummaries } from '../utils/academic.js'
 import { createId } from '../utils/storage.js'
 import createGradeReviewActions from './gradeReviewActions.js'
 import usePersistentCollection from './usePersistentCollection.js'
-
+import { authMode } from '../services/apiClient.js'
+import useApiGradebook from './useApiGradebook.js'
 const emptyFilters = { studentId: '', className: '', subject: '', status: '' }
-
 export default function useGradebook({
   school,
+  enabled,
   isProfessor,
   accountName,
   canApproveGrades,
@@ -20,6 +21,14 @@ export default function useGradebook({
   modalState,
   addNotification,
 }) {
+  const apiGradebook = useApiGradebook({
+    school,
+    enabled,
+    canApproveGrades,
+    canReopenGrades,
+    modalState,
+    addNotification,
+  })
   const [gradeEntries, setGradeEntries] = usePersistentCollection(
     storageKeys.gradeEntries,
     initialGradeEntries,
@@ -85,7 +94,6 @@ export default function useGradebook({
   const pendingGradeCount = visibleGradeEntries.filter(
     (entry) => entry.status === 'Pendente',
   ).length
-
   function openGradeForm(entry = null) {
     if (
       !school.canEnterGrades ||
@@ -94,7 +102,6 @@ export default function useGradebook({
       return
     modalState.openGradeForm(entry)
   }
-
   function submitGradeEntry(event) {
     event.preventDefault()
     if (!school.canEnterGrades) {
@@ -221,12 +228,10 @@ export default function useGradebook({
       setGradeEntries,
       addNotification,
     })
-
   function openRecoveryForm(summary) {
     if (school.canEnterGrades && school.isClassAllowed(summary.className))
       modalState.openRecoveryForm(summary)
   }
-
   function saveRecoveryGrade(event) {
     event.preventDefault()
     const summary = modalState.summaryToRecover
@@ -269,8 +274,7 @@ export default function useGradebook({
     )
     modalState.closeModal()
   }
-
-  return {
+  const demoGradebook = {
     visibleGradeEntries,
     filteredGradeEntries,
     filteredAcademicSummaries,
@@ -292,4 +296,5 @@ export default function useGradebook({
     openReturnForm: (entry) => modalState.openGradeReview(entry, 'gradeReturn'),
     openReopenForm: (entry) => modalState.openGradeReview(entry, 'gradeReopen'),
   }
+  return authMode === 'api' ? apiGradebook : demoGradebook
 }

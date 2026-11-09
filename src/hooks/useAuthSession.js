@@ -5,6 +5,7 @@ import {
   restoreSession,
   signIn,
   signOut,
+  updateProfile,
 } from '../services/authService.js'
 import { profileStorageKey, restoreLocalProfile } from '../utils/storage.js'
 import { normalizeRole } from '../utils/user.js'
@@ -20,7 +21,7 @@ export default function useAuthSession() {
     let active = true
     restoreSession()
       .then((session) => {
-        if (active) setAuth(restoreLocalProfile(session))
+        if (active) setAuth(session)
       })
       .catch((error) => {
         if (active) setAuthError(error.message)
@@ -79,7 +80,7 @@ export default function useAuthSession() {
   async function handleSignIn(credentials) {
     setAuthError('')
     const session = await signIn(credentials)
-    setAuth(restoreLocalProfile(session))
+    setAuth(authMode === 'api' ? session : restoreLocalProfile(session))
   }
 
   async function handleSignOut() {
@@ -94,7 +95,7 @@ export default function useAuthSession() {
     }
   }
 
-  function saveProfile(event) {
+  async function saveProfile(event) {
     event.preventDefault()
     setProfileFeedback(null)
     const form = new FormData(event.currentTarget)
@@ -137,10 +138,12 @@ export default function useAuthSession() {
 
     const profile = { name, sex, birthDate }
     try {
-      window.localStorage.setItem(
-        profileStorageKey(auth.user.email),
-        JSON.stringify(profile),
-      )
+      if (authMode === 'api') await updateProfile(profile)
+      else
+        window.localStorage.setItem(
+          profileStorageKey(auth.user.email),
+          JSON.stringify(profile),
+        )
       setAuth((current) =>
         current
           ? { ...current, user: { ...current.user, ...profile } }
@@ -151,11 +154,10 @@ export default function useAuthSession() {
         message: 'Perfil atualizado com sucesso.',
       })
     } catch (error) {
-      console.error('Não foi possível salvar o perfil local.', error)
+      console.error('Não foi possível salvar o perfil.', error)
       setProfileFeedback({
         type: 'error',
-        message:
-          'Não foi possível salvar o perfil neste navegador. Verifique o espaço disponível e tente novamente.',
+        message: error.message || 'Não foi possível salvar o perfil.',
       })
     }
   }

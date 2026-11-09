@@ -2,8 +2,11 @@ import { useState } from 'react'
 import { storageKeys } from '../config/appData.js'
 import { createId } from '../utils/storage.js'
 import usePersistentCollection from './usePersistentCollection.js'
+import { authMode } from '../services/apiClient.js'
+import useApiNotifications from './useApiNotifications.js'
 
-export default function useNotifications() {
+export default function useNotifications(enabled = false) {
+  const apiNotifications = useApiNotifications(enabled)
   const [notifications, setNotifications] = usePersistentCollection(
     storageKeys.notifications,
     [],
@@ -41,7 +44,7 @@ export default function useNotifications() {
     )
   const clear = () => setNotifications([])
 
-  return {
+  const demoNotifications = {
     notifications,
     notificationsOpen,
     setNotificationsOpen,
@@ -51,4 +54,6 @@ export default function useNotifications() {
     markAllAsRead,
     clear,
   }
+
+  return authMode === 'api' ? apiNotifications : demoNotifications
 }

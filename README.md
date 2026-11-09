@@ -1,69 +1,66 @@
-# React + Vite
+# EduControl
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend do sistema acadêmico da Una, unidade Bom Despacho, desenvolvido com React e Vite.
 
-Currently, two official plugins are available:
+## Modos de execução
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+No desenvolvimento, o projeto usa o modo `demo` quando `VITE_AUTH_MODE` não é `api`. Nesse modo, dados demonstrativos ficam no navegador e nos arquivos de `public/mocks`.
 
-## React Compiler
+Para usar o backend e o PostgreSQL, crie `.env.local`:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```env
+VITE_AUTH_MODE=api
+VITE_AUTH_API_URL=http://localhost:5081
+```
 
-## Estrutura do código
+No modo `api`, todas as áreas usam o backend:
 
-- `src/components`: componentes reutilizáveis da interface.
-- `src/components/layout`: componentes estruturais, como a barra lateral.
-- `src/components/grades`: tabelas, filtros e formulários de notas.
-- `src/components/students`: componentes relacionados aos alunos.
-- `src/pages`: telas completas, como o login.
-- `src/routes`: configuração da navegação disponível.
-- `src/hooks`: hooks compartilhados, incluindo persistência local.
-- `src/services`: comunicação com serviços externos.
-- `src/utils`: regras e funções puras reutilizáveis.
-- `src/config`: dados iniciais e configurações da aplicação.
-- `src/styles.css`: único arquivo de estilos e responsividade do projeto.
-- `public/icons.svg`: sprite com os ícones usados pela interface.
-- `public/mocks`: dados públicos de demonstração em arquivos `.txt` com JSON válido e objeto raiz nomeado.
+- autenticação e perfil;
+- turmas e alunos;
+- atividades e aprovação;
+- notas, faltas e recuperação;
+- notificações.
 
-Os mocks são separados por domínio: alunos, atividades, notas e faltas, recuperações, notificações, turmas e usuários. Eles são públicos e servem apenas para desenvolvimento; não armazene credenciais ou dados reais nessa pasta.
+## Execução
 
-## Autenticação
+```powershell
+npm install
+npm run dev
+```
 
-No desenvolvimento local, o modo padrão é `demo`. Há duas contas demonstrativas predefinidas no frontend:
+O frontend fica disponível em `http://localhost:5173`.
 
-| E-mail                    | Senha      | Cargo      |
-| ------------------------- | ---------- | ---------- |
-| `diretora@email.com.br`   | `12345678` | Diretora   |
-| `professora@email.com.br` | `12345678` | Professora |
+## Contas demonstrativas
 
-As credenciais dessas duas contas são verificadas localmente. A professora recebe acesso demonstrativo às turmas existentes no protótipo (7º C, 8º A, 8º B e 9º A). Outros e-mails válidos ainda podem abrir uma sessão genérica de demonstração. Como o projeto não contém backend, essas contas e permissões não são autenticação segura: os dados de acesso estão no código cliente e as restrições de cargo valem apenas na interface. Use o modo demo somente para demonstração; não use essas credenciais nem os dados locais em produção. As contas não são gravadas no `localStorage` e não são duplicadas a cada acesso.
+Quando o seed de desenvolvimento do backend estiver habilitado:
 
-O modo demo é desativado em builds de produção, independentemente das variáveis de ambiente. Em produção, o padrão é `api`. O backend precisa implementar:
+| Perfil     | E-mail                    | Senha      |
+| ---------- | ------------------------- | ---------- |
+| Direção    | `diretora@email.com.br`   | `12345678` |
+| Professora | `professora@email.com.br` | `12345678` |
 
-- `POST /api/auth/login`, recebendo `{ "email": "...", "password": "..." }` e retornando `{ "user": { "email": "...", "name": "..." } }`.
-- `GET /api/auth/session`, retornando o usuário da sessão ou HTTP 401.
-- `POST /api/auth/logout`, encerrando a sessão no servidor.
+Essas credenciais são somente para desenvolvimento.
 
-Configure `VITE_AUTH_MODE=api` e, se necessário, `VITE_AUTH_API_URL` com a origem da API antes de iniciar ou compilar. O backend ainda precisa validar credenciais e autorização em todas as rotas protegidas e gerenciar uma sessão em cookie `HttpOnly`, `Secure` e `SameSite`, com proteção CSRF, hash de senhas e limitação de tentativas. O bloqueio do React é apenas navegação da interface, nunca substitui a autorização no servidor. Os cadastros demonstrativos continuam separados no `localStorage` e não são enviados ao serviço de autenticação.
+## Validação
 
-Para as permissões por cargo, a resposta de sessão deve incluir `user.role` (ou `user.cargo`) com `Diretoria` ou `Professor`. Professores precisam receber também `user.classes` como uma lista dos nomes das turmas atribuídas (ou objetos com `className`, `name` ou `label`); sem turmas vinculadas, as ações de lançamento ficam indisponíveis. O filtro da interface não substitui a autorização da API: o backend deve verificar o cargo e a turma em cada operação.
+```powershell
+npm run format:check
+npm run lint
+npm run build
+```
 
-O protótipo de Notas e Faltas salva lançamentos no `localStorage`. O perfil da sessão pode fornecer `permissions: ["grades:approve", "grades:reopen"]` para exibir as ações de revisão e reabertura; como não existe API de lançamentos neste projeto, essas permissões e mudanças locais não são autorização segura nem trilha de auditoria confiável. Em produção, a API deve validar cada transição e reabertura no servidor e manter o histórico de revisão.
+## Estrutura
 
-## Perfil e notificações
+- `src/components`: componentes reutilizáveis.
+- `src/hooks`: estado e operações das telas.
+- `src/services`: autenticação e comunicação com a API.
+- `src/pages`: páginas do sistema.
+- `src/utils`: funções puras e formatação.
+- `src/styles.css`: estilos e responsividade.
+- `public/mocks`: dados usados exclusivamente no modo demo.
 
-O menu do usuário abre **Meu Perfil**, onde o nome exibido, sexo e data de nascimento podem ser atualizados. Esses dados ficam no `localStorage` deste navegador e são associados ao e-mail da conta; a edição local do nome não atualiza o cadastro no servidor de autenticação.
+## Regras acadêmicas
 
-As notificações também são persistidas no `localStorage`. Elas são criadas por ações efetivas do sistema, como cadastro de aluno ou atividade, envio/revisão de notas e aprovação ou recusa de atividades. O ícone mostra a quantidade não lida, e a lista permite marcar notificações como lidas ou limpar o histórico local.
+A média aritmética considera os lançamentos válidos e ignora os devolvidos. Atividades obrigatórias sem lançamento mantêm a situação como `Em andamento`. Média igual ou superior a 7 resulta em `Aprovado`; abaixo de 7 resulta em `Recuperação`.
 
-## Notas e situação acadêmica
-
-A média aritmética usa notas numéricas registradas (rascunhos e pendentes incluídos) e exclui lançamentos devolvidos; o status de aprovação da coordenação permanece independente da situação acadêmica. Atividades podem ser marcadas como obrigatórias por turma, disciplina e período. Sem nota válida em qualquer avaliação obrigatória, a situação acadêmica continua `Em andamento`; com requisitos completos, a média determina `Aprovado` (7,0 ou mais) ou `Recuperação` (abaixo de 7,0).
-
-Não há fórmula de recuperação definida no projeto. A nota recuperativa é persistida, mas não altera a média nem muda a situação de `Recuperação`; a instituição precisa definir a regra antes de calcular `Aprovado` ou `Reprovado` após recuperação.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+A nota de recuperação é armazenada, mas ainda não altera automaticamente a situação final, pois a fórmula institucional não foi definida.

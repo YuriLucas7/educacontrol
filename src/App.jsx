@@ -30,7 +30,7 @@ export default function App() {
   const [approvalTab, setApprovalTab] = useState('grades')
   const [todayValue] = useState(getTodayValue)
   const authSession = useAuthSession()
-  const notifications = useNotifications()
+  const notifications = useNotifications(Boolean(authSession.auth))
   const modalState = useModalState()
   const school = useSchoolData({
     currentUser: authSession.auth?.user,
@@ -43,6 +43,7 @@ export default function App() {
   })
   const gradebook = useGradebook({
     school,
+    enabled: Boolean(authSession.auth),
     isProfessor: authSession.isProfessor,
     accountName: authSession.accountName,
     canApproveGrades: authSession.canApproveGrades,
@@ -165,6 +166,11 @@ export default function App() {
           {authSession.authError && (
             <p className="auth-session-error" role="alert">
               {authSession.authError}
+            </p>
+          )}
+          {school.error && (
+            <p className="auth-session-error" role="alert">
+              {school.error}
             </p>
           )}
           {activePage === 'Painel' && (

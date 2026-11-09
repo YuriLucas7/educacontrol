@@ -7,6 +7,8 @@ import {
 import { createId } from '../utils/storage.js'
 import { calculateStudentAge, readAssignedClasses } from '../utils/user.js'
 import usePersistentCollection from './usePersistentCollection.js'
+import { authMode } from '../services/apiClient.js'
+import useApiSchoolData from './useApiSchoolData.js'
 
 export default function useSchoolData({
   currentUser,
@@ -17,6 +19,15 @@ export default function useSchoolData({
   modalState,
   addNotification,
 }) {
+  const apiData = useApiSchoolData({
+    currentUser,
+    isProfessor,
+    isDirector,
+    search,
+    todayValue,
+    modalState,
+    addNotification,
+  })
   const [students, setStudents] = usePersistentCollection(
     storageKeys.students,
     initialStudents,
@@ -262,7 +273,8 @@ export default function useSchoolData({
     )
   }
 
-  return {
+  const demoData = {
+    classes: availableClasses.map((name) => ({ id: name, name, active: true })),
     students,
     activities,
     visibleStudents,
@@ -282,4 +294,6 @@ export default function useSchoolData({
     deleteActivity,
     updateActivityStatus,
   }
+
+  return authMode === 'api' ? apiData : demoData
 }
