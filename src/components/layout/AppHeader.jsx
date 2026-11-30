@@ -1,4 +1,5 @@
 import Icon from '../Icon.jsx'
+import ThemeToggle from '../ThemeToggle.jsx'
 import { formatTodayLabels } from '../../utils/formatters.js'
 
 export default function AppHeader({
@@ -11,6 +12,8 @@ export default function AppHeader({
   unreadCount,
   notificationPanel,
   todayValue,
+  theme,
+  onToggleTheme,
 }) {
   const todayLabel = formatTodayLabels(todayValue).compact
 
@@ -33,6 +36,7 @@ export default function AppHeader({
         </span>
       </div>
       <div className="topbar-actions">
+        <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         <label className="global-search">
           <Icon name="search" size={17} />
           <input

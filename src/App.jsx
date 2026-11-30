@@ -8,6 +8,7 @@ import useGradebook from './hooks/useGradebook.js'
 import useModalState from './hooks/useModalState.js'
 import useNotifications from './hooks/useNotifications.js'
 import useSchoolData from './hooks/useSchoolData.js'
+import useTheme from './hooks/useTheme.js'
 import ActivitiesPage from './pages/ActivitiesPage.jsx'
 import ApprovalsPage from './pages/ApprovalsPage.jsx'
 import ClassesPage from './pages/ClassesPage.jsx'
@@ -24,6 +25,7 @@ function getTodayValue() {
 }
 
 export default function App() {
+  const { theme, toggleTheme } = useTheme()
   const [activePage, setActivePage] = useState('Painel')
   const [search, setSearch] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -110,6 +112,8 @@ export default function App() {
         mode={authSession.authMode}
         initialError={authSession.authError}
         onSignIn={authSession.handleSignIn}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
     )
 
@@ -157,6 +161,8 @@ export default function App() {
             />
           }
           todayValue={todayValue}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
         <div className="page-content">
           {authSession.authError && (

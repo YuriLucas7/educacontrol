@@ -1,6 +1,13 @@
 import { useState } from 'react'
+import ThemeToggle from '../components/ThemeToggle.jsx'
 
-function LoginPage({ mode, initialError = '', onSignIn }) {
+function LoginPage({
+  mode,
+  initialError = '',
+  onSignIn,
+  theme,
+  onToggleTheme,
+}) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -25,6 +32,11 @@ function LoginPage({ mode, initialError = '', onSignIn }) {
 
   return (
     <main className="login-page">
+      <ThemeToggle
+        theme={theme}
+        onToggle={onToggleTheme}
+        className="login-theme-toggle"
+      />
       <section className="login-side" aria-label="EduControl">
         <div className="login-brand">
           <div className="brand-mark">
