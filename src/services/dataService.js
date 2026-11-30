@@ -94,6 +94,20 @@ export const mapNotification = (item) => ({
   read: item.lida,
 })
 
+export const mapSupportRequest = (item) => ({
+  id: item.id,
+  userId: item.usuarioId,
+  user: item.usuario,
+  category: item.categoria,
+  reason: item.motivo,
+  description: item.descricao,
+  status: item.status,
+  response: item.resposta ?? '',
+  answeredBy: item.respondidoPor ?? '',
+  createdAt: item.criadaEm,
+  updatedAt: item.atualizadaEm,
+})
+
 export const schoolApi = {
   listClasses: async () => (await apiRequest('/api/classes')).map(mapClass),
   createClass: (body) =>
@@ -176,4 +190,21 @@ export const notificationApi = {
   read: (id) => apiRequest(`/api/notifications/${id}/read`, { method: 'PUT' }),
   readAll: () => apiRequest('/api/notifications/read-all', { method: 'PUT' }),
   clear: () => apiRequest('/api/notifications', { method: 'DELETE' }),
+}
+
+export const supportApi = {
+  list: async () =>
+    (await apiRequest('/api/support-requests')).map(mapSupportRequest),
+  create: (body) =>
+    apiRequest('/api/support-requests', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  answer: (id, response) =>
+    apiRequest(`/api/support-requests/${id}/answer`, {
+      method: 'PUT',
+      body: JSON.stringify({ resposta: response }),
+    }),
+  close: (id) =>
+    apiRequest(`/api/support-requests/${id}/close`, { method: 'POST' }),
 }

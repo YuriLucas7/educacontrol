@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import AppModals from './components/AppModals.jsx'
+import AppPages from './components/AppPages.jsx'
 import AppHeader from './components/layout/AppHeader.jsx'
 import Sidebar from './components/layout/Sidebar.jsx'
 import NotificationPanel from './components/notifications/NotificationPanel.jsx'
@@ -9,14 +10,8 @@ import useModalState from './hooks/useModalState.js'
 import useNotifications from './hooks/useNotifications.js'
 import useSchoolData from './hooks/useSchoolData.js'
 import useTheme from './hooks/useTheme.js'
-import ActivitiesPage from './pages/ActivitiesPage.jsx'
-import ApprovalsPage from './pages/ApprovalsPage.jsx'
-import ClassesPage from './pages/ClassesPage.jsx'
-import DashboardPage from './pages/DashboardPage.jsx'
-import GradesPage from './pages/GradesPage.jsx'
+import useSupport from './hooks/useSupport.js'
 import LoginPage from './pages/LoginPage.jsx'
-import ProfilePage from './pages/ProfilePage.jsx'
-import StudentsPage from './pages/StudentsPage.jsx'
 
 function getTodayValue() {
   const today = new Date()
@@ -35,6 +30,12 @@ export default function App() {
   const authSession = useAuthSession()
   const notifications = useNotifications(Boolean(authSession.auth))
   const modalState = useModalState()
+  const support = useSupport({
+    enabled: Boolean(authSession.auth),
+    modalState,
+    onCreated: () => setActivePage('Suporte'),
+    refreshNotifications: notifications.addNotification,
+  })
   const school = useSchoolData({
     currentUser: authSession.auth?.user,
     isProfessor: authSession.isProfessor,
@@ -93,6 +94,14 @@ export default function App() {
     setSearch('')
   }
 
+  function handleGlobalSearch(value) {
+    setSearch(value)
+    if (value.trim()) {
+      setActivePage('Alunos')
+      setSidebarOpen(false)
+    }
+  }
+
   async function handleSignOut() {
     if (await authSession.handleSignOut()) {
       setActivePage('Painel')
@@ -139,12 +148,17 @@ export default function App() {
         onSignOut={handleSignOut}
         pendingCount={pendingCount + gradebook.pendingGradeCount}
         isDirector={authSession.isDirector}
+        onOpenSupport={modalState.openSupportForm}
+        openSupportCount={
+          support.requests.filter((request) => request.status !== 'Fechada')
+            .length
+        }
       />
       <main className="main-area">
         <AppHeader
           activePage={activePage}
           search={search}
-          onSearch={setSearch}
+          onSearch={handleGlobalSearch}
           onOpenMenu={() => setSidebarOpen(true)}
           notificationsOpen={notifications.notificationsOpen}
           onToggleNotifications={() =>
@@ -164,114 +178,25 @@ export default function App() {
           theme={theme}
           onToggleTheme={toggleTheme}
         />
-        <div className="page-content">
-          {authSession.authError && (
-            <p className="auth-session-error" role="alert">
-              {authSession.authError}
-            </p>
-          )}
-          {school.error && (
-            <p className="auth-session-error" role="alert">
-              {school.error}
-            </p>
-          )}
-          {activePage === 'Painel' && (
-            <DashboardPage
-              accountName={authSession.accountName}
-              students={school.visibleStudents}
-              activities={school.visibleActivities}
-              gradeEntries={gradebook.visibleGradeEntries}
-              todayValue={todayValue}
-              pendingCount={pendingCount}
-              pendingGradeCount={gradebook.pendingGradeCount}
-              approvedCount={approvedCount}
-              canManageStudents={school.canManageStudents}
-              onEditStudent={school.openStudentForm}
-              onDeleteStudent={school.deleteStudent}
-              onChangePage={changePage}
-            />
-          )}
-          {activePage === 'Alunos' && (
-            <StudentsPage
-              students={school.filteredStudents}
-              totalCount={school.visibleStudents.length}
-              todayValue={todayValue}
-              search={search}
-              onSearch={setSearch}
-              canManage={school.canManageStudents}
-              onCreate={() => school.openStudentForm()}
-              onEdit={school.openStudentForm}
-              onDelete={school.deleteStudent}
-              hasActiveClasses={school.availableClasses.length > 0}
-            />
-          )}
-          {activePage === 'Atividades' && (
-            <ActivitiesPage
-              activities={school.visibleActivities}
-              canManage={school.canManageActivities}
-              isProfessor={authSession.isProfessor}
-              availableClasses={school.availableClasses}
-              onCreate={() => school.openActivityForm()}
-              onEdit={school.openActivityForm}
-              onDelete={school.deleteActivity}
-            />
-          )}
-          {activePage === 'Turmas' && authSession.isDirector && (
-            <ClassesPage
-              classes={school.classes}
-              students={school.students}
-              activities={school.activities}
-              onCreate={() => school.openClassForm()}
-              onEdit={school.openClassForm}
-              onToggle={school.toggleClass}
-              onDelete={school.deleteClass}
-            />
-          )}
-          {activePage === 'Notas e Faltas' && (
-            <GradesPage
-              data={{
-                students: school.visibleStudents,
-                activities: school.visibleActivities,
-                gradeEntries: gradebook.visibleGradeEntries,
-                filteredGradeEntries: gradebook.filteredGradeEntries,
-                academicSummaries: gradebook.filteredAcademicSummaries,
-                pendingGradeCount: gradebook.pendingGradeCount,
-                availableClasses: school.availableClasses,
-                isProfessor: authSession.isProfessor,
-              }}
-              filters={filters}
-              permissions={permissions}
-              actions={actions}
-            />
-          )}
-          {activePage === 'Aprovações' && (
-            <ApprovalsPage
-              approvalTab={approvalTab}
-              onTabChange={setApprovalTab}
-              data={{
-                students: school.visibleStudents,
-                activities: school.visibleActivities,
-                gradeEntries: gradebook.visibleGradeEntries,
-                filteredGradeEntries: gradebook.filteredGradeEntries,
-                pendingCount,
-                pendingGradeCount: gradebook.pendingGradeCount,
-                isProfessor: authSession.isProfessor,
-              }}
-              filters={filters}
-              permissions={permissions}
-              actions={actions}
-            />
-          )}
-          {activePage === 'Meu Perfil' && (
-            <ProfilePage
-              user={authSession.auth.user}
-              todayValue={todayValue}
-              feedback={authSession.profileFeedback}
-              onSubmit={authSession.saveProfile}
-              onPasswordSubmit={authSession.savePassword}
-            />
-          )}
-        </div>
+        <AppPages
+          activePage={activePage}
+          authSession={authSession}
+          school={school}
+          gradebook={gradebook}
+          support={support}
+          modalState={modalState}
+          todayValue={todayValue}
+          search={search}
+          setSearch={setSearch}
+          pendingCount={pendingCount}
+          approvedCount={approvedCount}
+          approvalTab={approvalTab}
+          setApprovalTab={setApprovalTab}
+          permissions={permissions}
+          filters={filters}
+          actions={actions}
+          changePage={changePage}
+        />
       </main>
       <AppModals
         state={modalState}
@@ -292,6 +217,8 @@ export default function App() {
           returnGrade: gradebook.returnGrade,
           reopenGrade: gradebook.reopenGrade,
           saveRecoveryGrade: gradebook.saveRecoveryGrade,
+          createSupportRequest: support.createRequest,
+          answerSupportRequest: support.answerRequest,
         }}
       />
     </div>

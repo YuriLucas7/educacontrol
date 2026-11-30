@@ -15,6 +15,8 @@ export default function Sidebar({
   onSignOut,
   pendingCount,
   isDirector,
+  onOpenSupport,
+  openSupportCount,
 }) {
   const visibleNavigation = navigation.filter(
     (item) => !item.directorOnly || isDirector,
@@ -61,7 +63,6 @@ export default function Sidebar({
           <strong>Una</strong>
           <span>Unidade Bom Despacho</span>
         </div>
-        <span className="switch-chevron">⌄</span>
       </div>
       <p className="nav-caption">MENU PRINCIPAL</p>
       <nav className="sidebar-nav" aria-label="Navegação principal">
@@ -78,6 +79,9 @@ export default function Sidebar({
             {item.label === 'Aprovações' && pendingCount > 0 && (
               <span className="nav-count">{pendingCount}</span>
             )}
+            {item.label === 'Suporte' && openSupportCount > 0 && (
+              <span className="nav-count">{openSupportCount}</span>
+            )}
           </button>
         ))}
       </nav>
@@ -86,7 +90,7 @@ export default function Sidebar({
           <div className="help-icon">?</div>
           <strong>Precisa de ajuda?</strong>
           <span>Acesse nossa central de suporte.</span>
-          <button>
+          <button type="button" onClick={onOpenSupport}>
             Falar com suporte <Icon name="arrow" size={14} />
           </button>
         </div>

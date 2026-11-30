@@ -3,6 +3,7 @@ import ClassForm from './classes/ClassForm.jsx'
 import GradeEntryForm from './grades/GradeEntryForm.jsx'
 import Modal from './Modal.jsx'
 import StudentForm from './students/StudentForm.jsx'
+import SupportModals from './support/SupportModals.jsx'
 
 export default function AppModals({ state, data, actions }) {
   const {
@@ -30,6 +31,7 @@ export default function AppModals({ state, data, actions }) {
 
   return (
     <>
+      <SupportModals state={state} actions={actions} />
       {modal === 'student' && (
         <Modal
           title={studentToEdit ? 'Editar aluno' : 'Cadastrar aluno'}

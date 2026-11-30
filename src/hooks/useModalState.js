@@ -8,6 +8,7 @@ export default function useModalState() {
   const [gradeToEdit, setGradeToEdit] = useState(null)
   const [gradeToReview, setGradeToReview] = useState(null)
   const [summaryToRecover, setSummaryToRecover] = useState(null)
+  const [supportToReply, setSupportToReply] = useState(null)
   const [formError, setFormError] = useState('')
 
   function closeModal() {
@@ -18,6 +19,7 @@ export default function useModalState() {
     setGradeToEdit(null)
     setGradeToReview(null)
     setSummaryToRecover(null)
+    setSupportToReply(null)
     setFormError('')
   }
 
@@ -57,6 +59,17 @@ export default function useModalState() {
     setModal('recoveryGrade')
   }
 
+  function openSupportForm() {
+    setFormError('')
+    setModal('support')
+  }
+
+  function openSupportReply(request) {
+    setSupportToReply(request)
+    setFormError('')
+    setModal('supportReply')
+  }
+
   return {
     modal,
     studentToEdit,
@@ -65,6 +78,7 @@ export default function useModalState() {
     gradeToEdit,
     gradeToReview,
     summaryToRecover,
+    supportToReply,
     formError,
     setFormError,
     closeModal,
@@ -74,5 +88,7 @@ export default function useModalState() {
     openGradeForm,
     openGradeReview,
     openRecoveryForm,
+    openSupportForm,
+    openSupportReply,
   }
 }

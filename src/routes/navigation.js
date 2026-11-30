@@ -6,4 +6,5 @@ export const navigation = [
   { label: 'Atividades', icon: 'book' },
   { label: 'Notas e Faltas', icon: 'chart' },
   { label: 'Aprovações', icon: 'check', directorOnly: true },
+  { label: 'Suporte', icon: 'support' },
 ]
