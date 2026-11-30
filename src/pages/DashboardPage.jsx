@@ -47,35 +47,35 @@ export default function DashboardPage({
       <div className="metrics-grid">
         <MetricCard
           label="Alunos matriculados"
-          value={students.length + 1248}
-          note="Em 24 turmas ativas"
+          value={students.length}
+          note="Alunos cadastrados"
           icon="users"
           tone="metric-blue"
-          trend="↑ 8,2%"
+          trend="Dados atuais"
         />
         <MetricCard
           label="Atividades criadas"
-          value={activities.length + 32}
-          note="Neste mês letivo"
+          value={activities.length}
+          note="Atividades cadastradas"
           icon="book"
           tone="metric-lilac"
-          trend="↑ 12,4%"
+          trend="Dados atuais"
         />
         <MetricCard
           label="Lançamentos pendentes"
-          value={pendingCount + pendingGradeCount + 6}
+          value={pendingCount + pendingGradeCount}
           note="Precisam de atenção"
           icon="chart"
           tone="metric-orange"
-          trend="3 recentes"
+          trend="Aguardando revisão"
         />
         <MetricCard
           label="Aprovados no mês"
-          value={approvedCount + 86}
-          note="Bom trabalho, equipe!"
+          value={approvedCount}
+          note="Atividades aprovadas"
           icon="check"
           tone="metric-green"
-          trend="↑ 6,8%"
+          trend="Dados atuais"
         />
       </div>
       <div className="dashboard-grid">

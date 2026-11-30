@@ -9,6 +9,7 @@ import {
 } from '../services/authService.js'
 import { profileStorageKey, restoreLocalProfile } from '../utils/storage.js'
 import { normalizeRole } from '../utils/user.js'
+import { unauthorizedEvent } from '../services/apiClient.js'
 
 export default function useAuthSession() {
   const [auth, setAuth] = useState(null)
@@ -32,6 +33,17 @@ export default function useAuthSession() {
     return () => {
       active = false
     }
+  }, [])
+
+  useEffect(() => {
+    if (authMode === 'demo') return undefined
+    const handleUnauthorized = () => {
+      setAuth(null)
+      setAuthError('Sua sessão expirou. Entre novamente.')
+    }
+    window.addEventListener(unauthorizedEvent, handleUnauthorized)
+    return () =>
+      window.removeEventListener(unauthorizedEvent, handleUnauthorized)
   }, [])
 
   const identity = useMemo(() => {

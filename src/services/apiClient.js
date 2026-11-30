@@ -5,6 +5,8 @@ export const authMode =
 
 const apiBaseUrl = (import.meta.env.VITE_AUTH_API_URL || '').replace(/\/$/, '')
 
+export const unauthorizedEvent = 'educontrol:unauthorized'
+
 export async function apiRequest(
   path,
   options = {},
@@ -34,6 +36,8 @@ export async function apiRequest(
   }
 
   if (!response.ok) {
+    if (response.status === 401)
+      window.dispatchEvent(new Event(unauthorizedEvent))
     const validation = payload?.errors?.map((item) => item.error).join(' ')
     throw new Error(
       validation || payload?.message || 'Não foi possível concluir a operação.',
