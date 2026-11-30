@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  CircleAlert,
   Bell,
   BookOpen,
   ChartNoAxesColumnIncreasing,
@@ -28,6 +29,7 @@ import {
 
 const icons = {
   arrow: ArrowRight,
+  alert: CircleAlert,
   bell: Bell,
   book: BookOpen,
   chart: ChartNoAxesColumnIncreasing,
