@@ -49,9 +49,7 @@ export default function Sidebar({
       </button>
       <div className="brand">
         <div className="brand-mark">
-          <span />
-          <span />
-          <span />
+          <Icon name="graduation" size={20} />
         </div>
         <span>
           Edu<span className="brand-light">Control</span>
@@ -87,7 +85,9 @@ export default function Sidebar({
       </nav>
       <div className="sidebar-footer">
         <div className="help-box">
-          <div className="help-icon">?</div>
+          <div className="help-icon">
+            <Icon name="support" size={17} />
+          </div>
           <strong>Precisa de ajuda?</strong>
           <span>Acesse nossa central de suporte.</span>
           <button type="button" onClick={onOpenSupport}>

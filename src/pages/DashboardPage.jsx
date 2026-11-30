@@ -42,19 +42,8 @@ export default function DashboardPage({
       <div className="welcome-banner">
         <div>
           <span className="welcome-kicker">{dateLabels.complete}</span>
-          <h2>
-            Bom dia, {accountName} <span>✦</span>
-          </h2>
+          <h2>Bom dia, {accountName}</h2>
           <p>Acompanhe o que está acontecendo na sua escola hoje.</p>
-        </div>
-        <div className="welcome-art" aria-hidden="true">
-          <div className="art-sun" />
-          <div className="art-book">
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className="art-pencil" />
         </div>
       </div>
       <div className="metrics-grid">

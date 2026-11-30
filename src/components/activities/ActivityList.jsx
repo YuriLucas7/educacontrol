@@ -16,7 +16,7 @@ export default function ActivityList({
       {activities.map((activity) => (
         <article className="activity-row" key={activity.id}>
           <div className={`activity-symbol ${activity.tone}`}>
-            {activity.icon}
+            <Icon name="file-text" size={17} />
           </div>
           <div className="activity-info">
             <strong>{activity.title}</strong>

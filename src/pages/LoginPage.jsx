@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Icon from '../components/Icon.jsx'
 import ThemeToggle from '../components/ThemeToggle.jsx'
 
 function LoginPage({
@@ -40,9 +41,7 @@ function LoginPage({
       <section className="login-side" aria-label="EduControl">
         <div className="login-brand">
           <div className="brand-mark">
-            <span />
-            <span />
-            <span />
+            <Icon name="graduation" size={20} />
           </div>
           <span>
             Edu<span className="brand-light">Control</span>

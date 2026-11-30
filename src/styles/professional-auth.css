@@ -1,0 +1,38 @@
+.login-side {
+  background: var(--brand-950);
+}
+
+.login-side::before,
+.login-side::after,
+.login-side-rule {
+  display: none;
+}
+
+.login-side-content h1 {
+  max-width: 480px;
+  font-size: clamp(34px, 3.2vw, 50px);
+  font-weight: 620;
+  letter-spacing: -0.045em;
+}
+
+.login-side-content > p {
+  max-width: 500px;
+  color: #afbed0;
+}
+
+.login-main {
+  background: #fff;
+}
+
+.login-panel {
+  width: min(100%, 420px);
+}
+
+.login-heading h2 {
+  font-size: 27px;
+  letter-spacing: -0.035em;
+}
+
+:root[data-theme='dark'] .login-main {
+  background: #0b1220;
+}
