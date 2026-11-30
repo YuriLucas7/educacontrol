@@ -14,7 +14,7 @@ export default function Modal({ title, onClose, children }) {
       >
         <div className="modal-heading">
           <div>
-            <p className="eyebrow">EDUControl</p>
+            <p className="eyebrow">EDUNEXA</p>
             <h2 id="modal-title">{title}</h2>
           </div>
           <button

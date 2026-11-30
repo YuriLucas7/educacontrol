@@ -51,12 +51,16 @@ export default function Sidebar({
         <div className="brand-mark">
           <Icon name="graduation" size={20} />
         </div>
-        <span>
-          Edu<span className="brand-light">Control</span>
-        </span>
+        <span>EduNexa</span>
       </div>
       <div className="school-switcher">
-        <div className="school-avatar">U</div>
+        <div className="institution-logo-frame">
+          <img
+            src="/una-bom-despacho.jpg"
+            alt="Una Bom Despacho"
+            className="institution-logo"
+          />
+        </div>
         <div>
           <strong>Una</strong>
           <span>Unidade Bom Despacho</span>
@@ -77,9 +81,10 @@ export default function Sidebar({
             {item.label === 'Revisão Acadêmica' && pendingCount > 0 && (
               <span className="nav-count">{pendingCount}</span>
             )}
-            {item.label === 'Central de Atendimento' && openSupportCount > 0 && (
-              <span className="nav-count">{openSupportCount}</span>
-            )}
+            {item.label === 'Central de Atendimento' &&
+              openSupportCount > 0 && (
+                <span className="nav-count">{openSupportCount}</span>
+              )}
           </button>
         ))}
       </nav>

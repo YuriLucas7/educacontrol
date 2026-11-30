@@ -116,7 +116,9 @@ export default function useApiGradebook({
       alunoId: studentId,
       atividadeId: isAttendance ? null : activityId,
       turmaId: student?.classId ?? null,
-      disciplina: isAttendance ? String(form.get('subject') ?? '').trim() : null,
+      disciplina: isAttendance
+        ? String(form.get('subject') ?? '').trim()
+        : null,
       periodo: isAttendance ? String(form.get('period') ?? '').trim() : null,
       nota: isAttendance || gradeValue === '' ? null : Number(gradeValue),
       faltas: isAttendance ? Number(form.get('absences')) : 0,

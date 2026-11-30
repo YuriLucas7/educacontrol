@@ -13,7 +13,7 @@ export default function ProfilePage({
       <SectionTitle
         eyebrow="ACESSO INSTITUCIONAL"
         title="Minha Conta"
-        description="Atualize seus dados de identificação e a senha de acesso ao EduControl."
+        description="Atualize seus dados de identificação e a senha de acesso ao EduNexa."
       />
       <section className="panel full-panel profile-panel">
         <form

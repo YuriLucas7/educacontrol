@@ -13,11 +13,7 @@ import useSchoolData from './hooks/useSchoolData.js'
 import useTheme from './hooks/useTheme.js'
 import useSupport from './hooks/useSupport.js'
 import LoginPage from './pages/LoginPage.jsx'
-import {
-  defaultRoute,
-  routeByLabel,
-  routeByPath,
-} from './routes/navigation.js'
+import { defaultRoute, routeByLabel, routeByPath } from './routes/navigation.js'
 
 function getTodayValue() {
   const today = new Date()
@@ -99,7 +95,7 @@ export default function App() {
 
     if (!authSession.auth) {
       if (pathname !== '/login') navigate('/login', { replace: true })
-      document.title = 'Entrar | EduControl'
+      document.title = 'Entrar | EduNexa'
       return
     }
 
@@ -117,7 +113,7 @@ export default function App() {
       return
     }
 
-    document.title = `${currentRoute.label} | EduControl`
+    document.title = `${currentRoute.label} | EduNexa`
   }, [
     authSession.auth,
     authSession.authLoading,

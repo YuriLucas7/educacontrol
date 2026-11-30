@@ -43,13 +43,17 @@ export default function GradeTable({
                 <td>{student?.name ?? 'Aluno removido'}</td>
                 <td>{record.className}</td>
                 <td>{record.subject}</td>
-                <td>{record.type === 'Frequencia' ? 'Frequência' : 'Avaliação'}</td>
+                <td>
+                  {record.type === 'Frequencia' ? 'Frequência' : 'Avaliação'}
+                </td>
                 <td>
                   {record.type === 'Frequencia'
                     ? record.classDate
-                      ? new Date(`${record.classDate}T00:00:00`).toLocaleDateString('pt-BR')
+                      ? new Date(
+                          `${record.classDate}T00:00:00`,
+                        ).toLocaleDateString('pt-BR')
                       : 'Aula sem data'
-                    : activity?.title ?? 'Avaliação removida'}
+                    : (activity?.title ?? 'Avaliação removida')}
                 </td>
                 <td>{record.period}</td>
                 <td>

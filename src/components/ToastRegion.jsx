@@ -38,7 +38,9 @@ export default function ToastRegion() {
         <Icon name={isError ? 'alert' : 'check'} size={19} />
       </span>
       <div className="toast-copy">
-        <strong>{isError ? 'Operação não concluída' : 'Operação concluída'}</strong>
+        <strong>
+          {isError ? 'Operação não concluída' : 'Operação concluída'}
+        </strong>
         <p>{toast.message}</p>
       </div>
       <button

@@ -53,7 +53,8 @@ export const mapGrade = (item) => ({
   className: item.turma,
   subject: item.disciplina,
   period: item.periodo,
-  grade: item.nota === null || item.nota === undefined ? null : Number(item.nota),
+  grade:
+    item.nota === null || item.nota === undefined ? null : Number(item.nota),
   absences: item.faltas,
   type: item.tipo ?? 'Avaliacao',
   classDate: item.dataAula ?? '',

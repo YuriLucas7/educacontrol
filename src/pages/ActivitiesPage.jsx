@@ -36,7 +36,8 @@ export default function ActivitiesPage({
           <div>
             <h3>Avaliações do período letivo</h3>
             <p className="panel-subtitle">
-              Consulte valores, disciplinas, turmas e situação de cada avaliação.
+              Consulte valores, disciplinas, turmas e situação de cada
+              avaliação.
             </p>
           </div>
           <span className="period-label">{activities.length} avaliações</span>

@@ -76,7 +76,11 @@ export default function AppModals({ state, data, actions }) {
       )}
       {modal === 'gradeEntry' && (
         <Modal
-          title={gradeToEdit ? 'Ajustar registro acadêmico' : 'Registrar nota ou frequência'}
+          title={
+            gradeToEdit
+              ? 'Ajustar registro acadêmico'
+              : 'Registrar nota ou frequência'
+          }
           onClose={closeModal}
         >
           <GradeEntryForm

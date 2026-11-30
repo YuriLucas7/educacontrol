@@ -53,7 +53,7 @@ export async function apiRequest(
       cache: 'no-store',
     })
   } catch {
-    const message = 'Não foi possível conectar ao servidor do EduControl.'
+    const message = 'Não foi possível conectar ao servidor do EduNexa.'
     showToast(message, 'error')
     throw new Error(message)
   }

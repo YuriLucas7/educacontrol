@@ -38,14 +38,12 @@ function LoginPage({
         onToggle={onToggleTheme}
         className="login-theme-toggle"
       />
-      <section className="login-side" aria-label="EduControl">
+      <section className="login-side" aria-label="EduNexa">
         <div className="login-brand">
           <div className="brand-mark">
             <Icon name="graduation" size={20} />
           </div>
-          <span>
-            Edu<span className="brand-light">Control</span>
-          </span>
+          <span>EduNexa</span>
         </div>
         <div className="login-side-content">
           <span className="login-overline">GESTÃO ESCOLAR, COM CLAREZA</span>
@@ -60,7 +58,13 @@ function LoginPage({
             <span />
           </div>
           <div className="login-school-note">
-            <span className="school-avatar">U</span>
+            <div className="institution-logo-frame">
+              <img
+                src="/una-bom-despacho.jpg"
+                alt="Una Bom Despacho"
+                className="institution-logo"
+              />
+            </div>
             <span>
               <strong>Una</strong>
               <small>Unidade Bom Despacho</small>
@@ -68,7 +72,7 @@ function LoginPage({
           </div>
         </div>
         <span className="login-side-footer">
-          EDUCONTROL <i /> GESTÃO ESCOLAR
+          EDUNEXA <i /> GESTÃO ESCOLAR
         </span>
       </section>
 
@@ -157,7 +161,7 @@ function LoginPage({
           </p>
         </div>
         <footer className="login-footer">
-          <span>© 2026 EduControl</span>
+          <span>© 2026 EduNexa</span>
           <span>Gestão escolar</span>
         </footer>
       </section>

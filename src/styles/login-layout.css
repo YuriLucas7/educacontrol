@@ -102,6 +102,12 @@
   align-items: center;
   gap: 11px;
 }
+.login-school-note .institution-logo-frame {
+  flex-basis: 42px;
+  width: 42px;
+  height: 42px;
+  box-shadow: 0 10px 28px rgba(2, 11, 24, 0.22);
+}
 .login-school-note > span:last-child {
   display: grid;
   gap: 4px;

@@ -96,8 +96,7 @@ export function buildAcademicSummaries(
         : initialSituation
     const totalAbsences = entries
       .filter(
-        (entry) =>
-          entry.type === 'Frequencia' && entry.status !== 'Devolvido',
+        (entry) => entry.type === 'Frequencia' && entry.status !== 'Devolvido',
       )
       .reduce(
         (total, entry) =>

@@ -45,7 +45,9 @@ export default function StudentsPage({
         <div className="panel-heading">
           <div>
             <h3>Relação de estudantes matriculados</h3>
-            <p className="panel-subtitle">{totalCount} matrículas registradas</p>
+            <p className="panel-subtitle">
+              {totalCount} matrículas registradas
+            </p>
           </div>
           <label className="table-search">
             <Icon name="search" size={16} />

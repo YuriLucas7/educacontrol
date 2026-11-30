@@ -1,6 +1,6 @@
-# EduControl
+# EduNexa
 
-Frontend do sistema acadêmico da Una, unidade Bom Despacho, desenvolvido com React e Vite.
+Frontend do sistema acadêmico EduNexa, utilizado pela Una, unidade Bom Despacho, e desenvolvido com React e Vite.
 
 ## Execução com a API
 
