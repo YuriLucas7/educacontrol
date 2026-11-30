@@ -5,6 +5,7 @@ export default function StudentForm({
   student,
   todayValue,
   error,
+  classes,
   onSubmit,
   onCancel,
 }) {
@@ -45,22 +46,18 @@ export default function StudentForm({
       </label>
       <label>
         Turma
-        <select
-          name="className"
-          required
-          defaultValue={student?.className ?? ''}
-        >
+        <select name="classId" required defaultValue={student?.classId ?? ''}>
           <option value="" disabled>
             Selecione uma turma
           </option>
-          {student?.className &&
-            !['7º C', '8º A', '8º B', '9º A'].includes(student.className) && (
-              <option>{student.className}</option>
-            )}
-          <option>7º C</option>
-          <option>8º A</option>
-          <option>8º B</option>
-          <option>9º A</option>
+          {classes
+            .filter((item) => item.active || item.id === student?.classId)
+            .map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
+                {!item.active ? ' (inativa)' : ''}
+              </option>
+            ))}
         </select>
       </label>
       <label>

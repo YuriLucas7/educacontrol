@@ -12,9 +12,18 @@ export default function StudentsPage({
   onCreate,
   onEdit,
   onDelete,
+  hasActiveClasses,
 }) {
   const action = canManage ? (
-    <button className="button button-primary" type="button" onClick={onCreate}>
+    <button
+      className="button button-primary"
+      type="button"
+      onClick={onCreate}
+      disabled={!hasActiveClasses}
+      title={
+        !hasActiveClasses ? 'Cadastre uma turma ativa primeiro' : undefined
+      }
+    >
       <Icon name="plus" size={17} />
       Novo aluno
     </button>
@@ -27,6 +36,11 @@ export default function StudentsPage({
         description="Gerencie os alunos matriculados na sua escola."
         action={action}
       />
+      {canManage && !hasActiveClasses && (
+        <p className="recovery-policy-notice" role="note">
+          Cadastre ou ative uma turma antes de adicionar alunos.
+        </p>
+      )}
       <section className="panel full-panel directory-panel">
         <div className="panel-heading">
           <div>

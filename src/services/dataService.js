@@ -96,6 +96,17 @@ export const mapNotification = (item) => ({
 
 export const schoolApi = {
   listClasses: async () => (await apiRequest('/api/classes')).map(mapClass),
+  createClass: (body) =>
+    apiRequest('/api/classes', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  updateClass: (id, body) =>
+    apiRequest(`/api/classes/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(body),
+    }),
+  deleteClass: (id) => apiRequest(`/api/classes/${id}`, { method: 'DELETE' }),
   listStudents: async () => (await apiRequest('/api/students')).map(mapStudent),
   createStudent: (body) =>
     apiRequest('/api/students', { method: 'POST', body: JSON.stringify(body) }),

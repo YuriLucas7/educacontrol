@@ -1,4 +1,5 @@
 import ActivityForm from './activities/ActivityForm.jsx'
+import ClassForm from './classes/ClassForm.jsx'
 import GradeEntryForm from './grades/GradeEntryForm.jsx'
 import Modal from './Modal.jsx'
 import StudentForm from './students/StudentForm.jsx'
@@ -8,16 +9,18 @@ export default function AppModals({ state, data, actions }) {
     modal,
     studentToEdit,
     activityToEdit,
+    classToEdit,
     gradeToEdit,
     gradeToReview,
     summaryToRecover,
     formError,
   } = state
-  const { todayValue, availableClasses, students, activities } = data
+  const { todayValue, availableClasses, classes, students, activities } = data
   const {
     closeModal,
     addStudent,
     addActivity,
+    saveClass,
     submitGradeEntry,
     approveGrade,
     returnGrade,
@@ -34,6 +37,7 @@ export default function AppModals({ state, data, actions }) {
         >
           <StudentForm
             student={studentToEdit}
+            classes={classes}
             todayValue={todayValue}
             error={formError}
             onSubmit={addStudent}
@@ -51,6 +55,19 @@ export default function AppModals({ state, data, actions }) {
             availableClasses={availableClasses}
             error={formError}
             onSubmit={addActivity}
+            onCancel={closeModal}
+          />
+        </Modal>
+      )}
+      {modal === 'class' && (
+        <Modal
+          title={classToEdit ? 'Editar turma' : 'Criar turma'}
+          onClose={closeModal}
+        >
+          <ClassForm
+            schoolClass={classToEdit}
+            error={formError}
+            onSubmit={saveClass}
             onCancel={closeModal}
           />
         </Modal>

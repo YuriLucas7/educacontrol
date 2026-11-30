@@ -51,6 +51,7 @@ export default function useApiSchoolData({
     [students, search],
   )
   const canManageStudents = isDirector
+  const canManageClasses = isDirector
   const canManageActivities = isProfessor && availableClasses.length > 0
   const canEnterGrades = isProfessor && availableClasses.length > 0
   const isClassAllowed = (className) =>
@@ -70,6 +71,66 @@ export default function useApiSchoolData({
       modalState.openActivityForm(activity)
   }
 
+  function openClassForm(schoolClass = null) {
+    if (canManageClasses) modalState.openClassForm(schoolClass)
+  }
+
+  async function saveClass(event) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const body = {
+      nome: String(form.get('name') ?? '').trim(),
+      ano: Number(form.get('year')),
+      identificador: String(form.get('identifier') ?? '').trim(),
+      ativa: form.get('active') === 'on',
+    }
+    try {
+      if (modalState.classToEdit)
+        await schoolApi.updateClass(modalState.classToEdit.id, body)
+      else await schoolApi.createClass(body)
+      await reload()
+      modalState.closeModal()
+    } catch (requestError) {
+      modalState.setFormError(requestError.message)
+    }
+  }
+
+  async function toggleClass(schoolClass) {
+    if (!canManageClasses) return
+    if (
+      schoolClass.active &&
+      !window.confirm(
+        `Desativar a turma ${schoolClass.name}? Ela deixará de aparecer em novos cadastros.`,
+      )
+    )
+      return
+    try {
+      await schoolApi.updateClass(schoolClass.id, {
+        nome: schoolClass.name,
+        ano: schoolClass.year,
+        identificador: schoolClass.identifier,
+        ativa: !schoolClass.active,
+      })
+      await reload()
+    } catch (requestError) {
+      window.alert(requestError.message)
+    }
+  }
+
+  async function deleteClass(schoolClass) {
+    if (
+      !canManageClasses ||
+      !window.confirm(`Excluir permanentemente a turma ${schoolClass.name}?`)
+    )
+      return
+    try {
+      await schoolApi.deleteClass(schoolClass.id)
+      await reload()
+    } catch (requestError) {
+      window.alert(requestError.message)
+    }
+  }
+
   async function addStudent(event) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
@@ -77,14 +138,14 @@ export default function useApiSchoolData({
     const email = String(form.get('email') ?? '')
       .trim()
       .toLowerCase()
-    const className = String(form.get('className') ?? '').trim()
+    const selectedClassId = String(form.get('classId') ?? '')
     const birthDate = String(form.get('birthDate') ?? '')
     const sex = String(form.get('sex') ?? '')
 
     const body = {
       nome: name,
       email,
-      turmaId: classId(className),
+      turmaId: selectedClassId,
       dataNascimento: birthDate || null,
       sexo: sex || null,
       cor: modalState.studentToEdit?.color ?? 'blue',
@@ -181,14 +242,19 @@ export default function useApiSchoolData({
     availableClasses,
     isClassAllowed,
     canManageStudents,
+    canManageClasses,
     canManageActivities,
     canEnterGrades,
     openStudentForm,
     openActivityForm,
+    openClassForm,
     addStudent,
     addActivity,
+    saveClass,
     deleteStudent,
     deleteActivity,
+    toggleClass,
+    deleteClass,
     updateActivityStatus,
     error,
     reload,

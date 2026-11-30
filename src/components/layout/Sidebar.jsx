@@ -14,7 +14,12 @@ export default function Sidebar({
   onToggleCollapsed,
   onSignOut,
   pendingCount,
+  isDirector,
 }) {
+  const visibleNavigation = navigation.filter(
+    (item) => !item.directorOnly || isDirector,
+  )
+
   return (
     <aside
       className={`sidebar${isOpen ? ' sidebar-open' : ''}`}
@@ -60,7 +65,7 @@ export default function Sidebar({
       </div>
       <p className="nav-caption">MENU PRINCIPAL</p>
       <nav className="sidebar-nav" aria-label="Navegação principal">
-        {navigation.map((item) => (
+        {visibleNavigation.map((item) => (
           <button
             key={item.label}
             className={`nav-link${activePage === item.label ? ' nav-link-active' : ''}`}

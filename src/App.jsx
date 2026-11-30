@@ -10,6 +10,7 @@ import useNotifications from './hooks/useNotifications.js'
 import useSchoolData from './hooks/useSchoolData.js'
 import ActivitiesPage from './pages/ActivitiesPage.jsx'
 import ApprovalsPage from './pages/ApprovalsPage.jsx'
+import ClassesPage from './pages/ClassesPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import GradesPage from './pages/GradesPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
@@ -133,6 +134,7 @@ export default function App() {
         onToggleCollapsed={() => setSidebarCollapsed((collapsed) => !collapsed)}
         onSignOut={handleSignOut}
         pendingCount={pendingCount + gradebook.pendingGradeCount}
+        isDirector={authSession.isDirector}
       />
       <main className="main-area">
         <AppHeader
@@ -194,6 +196,7 @@ export default function App() {
               onCreate={() => school.openStudentForm()}
               onEdit={school.openStudentForm}
               onDelete={school.deleteStudent}
+              hasActiveClasses={school.availableClasses.length > 0}
             />
           )}
           {activePage === 'Atividades' && (
@@ -205,6 +208,17 @@ export default function App() {
               onCreate={() => school.openActivityForm()}
               onEdit={school.openActivityForm}
               onDelete={school.deleteActivity}
+            />
+          )}
+          {activePage === 'Turmas' && authSession.isDirector && (
+            <ClassesPage
+              classes={school.classes}
+              students={school.students}
+              activities={school.activities}
+              onCreate={() => school.openClassForm()}
+              onEdit={school.openClassForm}
+              onToggle={school.toggleClass}
+              onDelete={school.deleteClass}
             />
           )}
           {activePage === 'Notas e Faltas' && (
@@ -258,6 +272,7 @@ export default function App() {
         data={{
           todayValue,
           availableClasses: school.availableClasses,
+          classes: school.classes,
           students: school.visibleStudents,
           activities: school.visibleActivities,
         }}
@@ -265,6 +280,7 @@ export default function App() {
           closeModal: modalState.closeModal,
           addStudent: school.addStudent,
           addActivity: school.addActivity,
+          saveClass: school.saveClass,
           submitGradeEntry: gradebook.submitGradeEntry,
           approveGrade: gradebook.approveGrade,
           returnGrade: gradebook.returnGrade,

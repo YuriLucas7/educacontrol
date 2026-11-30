@@ -4,6 +4,7 @@ export default function useModalState() {
   const [modal, setModal] = useState('')
   const [studentToEdit, setStudentToEdit] = useState(null)
   const [activityToEdit, setActivityToEdit] = useState(null)
+  const [classToEdit, setClassToEdit] = useState(null)
   const [gradeToEdit, setGradeToEdit] = useState(null)
   const [gradeToReview, setGradeToReview] = useState(null)
   const [summaryToRecover, setSummaryToRecover] = useState(null)
@@ -13,6 +14,7 @@ export default function useModalState() {
     setModal('')
     setStudentToEdit(null)
     setActivityToEdit(null)
+    setClassToEdit(null)
     setGradeToEdit(null)
     setGradeToReview(null)
     setSummaryToRecover(null)
@@ -29,6 +31,12 @@ export default function useModalState() {
     setActivityToEdit(activity)
     setFormError('')
     setModal('activity')
+  }
+
+  function openClassForm(schoolClass = null) {
+    setClassToEdit(schoolClass)
+    setFormError('')
+    setModal('class')
   }
 
   function openGradeForm(entry = null) {
@@ -53,6 +61,7 @@ export default function useModalState() {
     modal,
     studentToEdit,
     activityToEdit,
+    classToEdit,
     gradeToEdit,
     gradeToReview,
     summaryToRecover,
@@ -61,6 +70,7 @@ export default function useModalState() {
     closeModal,
     openStudentForm,
     openActivityForm,
+    openClassForm,
     openGradeForm,
     openGradeReview,
     openRecoveryForm,

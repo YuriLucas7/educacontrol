@@ -205,3 +205,8 @@
 .link-button:hover {
   color: #173a68;
 }
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}

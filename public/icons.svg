@@ -10,6 +10,10 @@
     <circle cx="10" cy="7" r="4" />
     <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
   </symbol>
+  <symbol id="classes" viewBox="0 0 24 24">
+    <path d="M4 5.5h16v11H4z" />
+    <path d="M8 20h8M12 16.5V20M8 9h8M8 12.5h5" />
+  </symbol>
   <symbol id="book" viewBox="0 0 24 24">
     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
