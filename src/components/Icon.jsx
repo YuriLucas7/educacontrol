@@ -56,5 +56,13 @@ const icons = {
 export default function Icon({ name, size = 18 }) {
   const LucideIcon = icons[name] ?? CircleHelp
 
-  return <LucideIcon aria-hidden="true" size={size} strokeWidth={1.8} />
+  return (
+    <LucideIcon
+      aria-hidden="true"
+      focusable="false"
+      color="currentColor"
+      size={size}
+      strokeWidth={1.9}
+    />
+  )
 }

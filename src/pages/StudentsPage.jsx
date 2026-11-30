@@ -25,15 +25,15 @@ export default function StudentsPage({
       }
     >
       <Icon name="plus" size={17} />
-      Novo aluno
+      Cadastrar estudante
     </button>
   ) : null
   return (
     <>
       <SectionTitle
-        eyebrow="COMUNIDADE ESCOLAR"
-        title="Alunos"
-        description="Gerencie os alunos matriculados na sua escola."
+        eyebrow="VIDA ACADÊMICA"
+        title="Cadastro de Estudantes"
+        description="Consulte matrículas e mantenha os dados acadêmicos dos estudantes."
         action={action}
       />
       {canManage && !hasActiveClasses && (
@@ -44,15 +44,15 @@ export default function StudentsPage({
       <section className="panel full-panel directory-panel">
         <div className="panel-heading">
           <div>
-            <h3>Todos os alunos</h3>
-            <p className="panel-subtitle">{totalCount} alunos cadastrados</p>
+            <h3>Relação de estudantes matriculados</h3>
+            <p className="panel-subtitle">{totalCount} matrículas registradas</p>
           </div>
           <label className="table-search">
             <Icon name="search" size={16} />
             <input
               value={search}
               onChange={(event) => onSearch(event.target.value)}
-              placeholder="Filtrar alunos"
+              placeholder="Localizar estudante"
             />
           </label>
         </div>

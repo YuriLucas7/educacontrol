@@ -34,7 +34,7 @@ export default function GradeFilters({
           value={filters.studentId}
           onChange={updateFilter}
         >
-          <option value="">Todos os alunos</option>
+          <option value="">Todos os estudantes</option>
           {students.map((student) => (
             <option key={student.id} value={student.id}>
               {student.name}

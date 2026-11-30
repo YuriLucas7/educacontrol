@@ -54,7 +54,7 @@ export default function ActivityList({
               <button
                 className="row-action"
                 type="button"
-                title="Editar atividade"
+                title="Atualizar avaliação"
                 aria-label={`Editar atividade ${activity.title}`}
                 onClick={() => onEdit(activity)}
               >
@@ -63,7 +63,7 @@ export default function ActivityList({
               <button
                 className="row-action row-action-delete"
                 type="button"
-                title="Excluir atividade"
+                title="Excluir avaliação"
                 aria-label={`Excluir atividade ${activity.title}`}
                 onClick={() => onDelete(activity)}
               >

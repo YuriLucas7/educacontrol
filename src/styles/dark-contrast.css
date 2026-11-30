@@ -1,0 +1,119 @@
+/* Contraste e consistência dos ícones */
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.brand-mark svg {
+  color: #fff;
+}
+
+.nav-link svg,
+.row-action svg,
+.icon-button svg,
+.notification-button svg,
+.theme-toggle svg,
+.link-button svg {
+  color: currentColor;
+}
+
+.metric-blue {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.metric-lilac {
+  color: #7c3aed;
+  background: #f5f3ff;
+}
+
+.metric-orange {
+  color: #c96b18;
+  background: #fff7ed;
+}
+
+.metric-green {
+  color: #16805d;
+  background: #ecfdf5;
+}
+
+.activity-symbol {
+  color: #365a82;
+}
+
+:root[data-theme='dark'] .breadcrumb strong,
+:root[data-theme='dark'] .topbar-date strong,
+:root[data-theme='dark'] .metric-bottom strong,
+:root[data-theme='dark'] .panel-heading h3,
+:root[data-theme='dark'] .person-name,
+:root[data-theme='dark'] td,
+:root[data-theme='dark'] .activity-info strong,
+:root[data-theme='dark'] .overview-copy > strong {
+  color: #f1f5fb;
+}
+
+:root[data-theme='dark'] .breadcrumb,
+:root[data-theme='dark'] .section-description,
+:root[data-theme='dark'] .panel-subtitle,
+:root[data-theme='dark'] .metric-label,
+:root[data-theme='dark'] .metric-note,
+:root[data-theme='dark'] .metric-trend,
+:root[data-theme='dark'] .muted-cell,
+:root[data-theme='dark'] .activity-info span,
+:root[data-theme='dark'] .overview-copy p,
+:root[data-theme='dark'] .topbar-date span,
+:root[data-theme='dark'] .support-card time {
+  color: #b7c4d6;
+}
+
+:root[data-theme='dark'] th,
+:root[data-theme='dark'] .eyebrow,
+:root[data-theme='dark'] .welcome-kicker,
+:root[data-theme='dark'] .nav-caption {
+  color: #9eb0c7;
+}
+
+:root[data-theme='dark'] .global-search input,
+:root[data-theme='dark'] .table-search input,
+:root[data-theme='dark'] .modal-form input,
+:root[data-theme='dark'] .modal-form select,
+:root[data-theme='dark'] .modal-form textarea,
+:root[data-theme='dark'] .grade-filters select {
+  color: #eef4fc;
+}
+
+:root[data-theme='dark'] input::placeholder,
+:root[data-theme='dark'] textarea::placeholder {
+  color: #8999ae;
+  opacity: 1;
+}
+
+:root[data-theme='dark'] .metric-blue {
+  color: #7cb5ff;
+  background: rgb(37 99 235 / 18%);
+}
+
+:root[data-theme='dark'] .metric-lilac {
+  color: #ba9cff;
+  background: rgb(124 58 237 / 18%);
+}
+
+:root[data-theme='dark'] .metric-orange {
+  color: #ffc078;
+  background: rgb(201 107 24 / 18%);
+}
+
+:root[data-theme='dark'] .metric-green {
+  color: #6ee7b7;
+  background: rgb(22 128 93 / 20%);
+}
+
+:root[data-theme='dark'] .activity-symbol {
+  color: #9ac7f4;
+  background: #1b304a;
+}
+
+:root[data-theme='dark'] .link-button,
+:root[data-theme='dark'] .text-action {
+  color: #85baff;
+}

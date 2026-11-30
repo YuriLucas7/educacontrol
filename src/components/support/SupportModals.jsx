@@ -8,7 +8,7 @@ export default function SupportModals({ state, actions }) {
   return (
     <>
       {modal === 'support' && (
-        <Modal title="Falar com suporte" onClose={closeModal}>
+        <Modal title="Abrir chamado de atendimento" onClose={closeModal}>
           <SupportForm
             error={formError}
             onSubmit={createSupportRequest}
@@ -17,7 +17,7 @@ export default function SupportModals({ state, actions }) {
         </Modal>
       )}
       {modal === 'supportReply' && supportToReply && (
-        <Modal title="Responder solicitação" onClose={closeModal}>
+        <Modal title="Responder chamado" onClose={closeModal}>
           <form
             className="modal-form"
             onSubmit={answerSupportRequest}

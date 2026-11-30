@@ -42,8 +42,8 @@ export default function AppHeader({
           <input
             value={search}
             onChange={(event) => onSearch(event.target.value)}
-            placeholder="Buscar aluno..."
-            aria-label="Buscar aluno"
+            placeholder="Localizar estudante..."
+            aria-label="Localizar estudante"
           />
         </label>
         <div className="notification-wrapper">

@@ -35,63 +35,63 @@ export default function DashboardPage({
   return (
     <>
       <SectionTitle
-        eyebrow="VISÃO GERAL"
-        title="Painel"
-        description="Aqui está o resumo da sua escola."
+        eyebrow="GESTÃO ESCOLAR"
+        title="Central Acadêmica"
+        description="Acompanhe indicadores, registros recentes e pendências da unidade."
       />
       <div className="welcome-banner">
         <div>
           <span className="welcome-kicker">{dateLabels.complete}</span>
           <h2>Bom dia, {accountName}</h2>
-          <p>Acompanhe o que está acontecendo na sua escola hoje.</p>
+          <p>Confira a rotina acadêmica e os registros que exigem atenção.</p>
         </div>
       </div>
       <div className="metrics-grid">
         <MetricCard
-          label="Alunos matriculados"
+          label="Estudantes ativos"
           value={students.length}
-          note="Alunos cadastrados"
+          note="Matrículas registradas"
           icon="users"
           tone="metric-blue"
-          trend="Dados atuais"
+          trend="Base acadêmica"
         />
         <MetricCard
-          label="Atividades criadas"
+          label="Avaliações cadastradas"
           value={activities.length}
-          note="Atividades cadastradas"
+          note="Planejamento registrado"
           icon="book"
           tone="metric-lilac"
-          trend="Dados atuais"
+          trend="Período vigente"
         />
         <MetricCard
-          label="Lançamentos pendentes"
+          label="Revisões pendentes"
           value={pendingCount + pendingGradeCount}
-          note="Precisam de atenção"
+          note="Aguardam análise"
           icon="chart"
           tone="metric-orange"
           trend="Aguardando revisão"
         />
         <MetricCard
-          label="Aprovados no mês"
+          label="Registros validados"
           value={approvedCount}
-          note="Atividades aprovadas"
+          note="Avaliações aprovadas"
           icon="check"
           tone="metric-green"
-          trend="Dados atuais"
+          trend="Fluxo concluído"
         />
       </div>
       <div className="dashboard-grid">
         <section className="panel students-panel">
           <div className="panel-heading">
             <div>
-              <p className="eyebrow">COMUNIDADE ESCOLAR</p>
-              <h3>Alunos recentes</h3>
+              <p className="eyebrow">MATRÍCULAS</p>
+              <h3>Estudantes cadastrados recentemente</h3>
             </div>
             <button
               className="link-button"
-              onClick={() => onChangePage('Alunos')}
+              onClick={() => onChangePage('Cadastro de Estudantes')}
             >
-              Ver todos <Icon name="arrow" size={15} />
+              Abrir cadastro <Icon name="arrow" size={15} />
             </button>
           </div>
           <StudentTable
@@ -106,14 +106,14 @@ export default function DashboardPage({
         <section className="panel activity-panel">
           <div className="panel-heading">
             <div>
-              <p className="eyebrow">ACOMPANHAMENTO</p>
-              <h3>Atividades recentes</h3>
+              <p className="eyebrow">PLANEJAMENTO PEDAGÓGICO</p>
+              <h3>Avaliações em andamento</h3>
             </div>
             <button
               className="link-button"
-              onClick={() => onChangePage('Atividades')}
+              onClick={() => onChangePage('Planejamento Avaliativo')}
             >
-              Ver todas <Icon name="arrow" size={15} />
+              Ver planejamento <Icon name="arrow" size={15} />
             </button>
           </div>
           <ActivityList activities={activities.slice(0, 3)} />
@@ -122,8 +122,8 @@ export default function DashboardPage({
       <section className="panel overview-panel">
         <div className="panel-heading">
           <div>
-            <p className="eyebrow">VISÃO GERAL</p>
-            <h3>Resumo do período letivo</h3>
+            <p className="eyebrow">DESEMPENHO ACADÊMICO</p>
+            <h3>Indicadores do período letivo</h3>
           </div>
           <span className="period-label">{dateLabels.period}</span>
         </div>

@@ -15,22 +15,22 @@ export default function ClassesPage({
   const action = (
     <button type="button" className="button button-primary" onClick={onCreate}>
       <Icon name="plus" size={17} />
-      Nova turma
+      Cadastrar turma
     </button>
   )
 
   return (
     <>
       <SectionTitle
-        eyebrow="ORGANIZAÇÃO ACADÊMICA"
-        title="Turmas"
-        description="Cadastre turmas e controle quais estão disponíveis nos demais lançamentos."
+        eyebrow="ESTRUTURA ACADÊMICA"
+        title="Gestão de Turmas"
+        description="Organize as turmas da unidade e defina quais permanecem disponíveis para lançamentos."
         action={action}
       />
       <section className="panel full-panel directory-panel">
         <div className="panel-heading">
           <div>
-            <h3>Turmas da unidade</h3>
+            <h3>Oferta de turmas da unidade</h3>
             <p className="panel-subtitle">
               {classes.length} cadastradas · {activeCount} ativas
             </p>

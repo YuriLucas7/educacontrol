@@ -14,15 +14,15 @@ export default function ActivitiesPage({
   const action = canManage ? (
     <button className="button button-primary" type="button" onClick={onCreate}>
       <Icon name="plus" size={17} />
-      Nova atividade
+      Cadastrar avaliação
     </button>
   ) : null
   return (
     <>
       <SectionTitle
-        eyebrow="ROTINA PEDAGÓGICA"
-        title="Atividades"
-        description="Crie atividades e acompanhe os lançamentos das turmas."
+        eyebrow="ORGANIZAÇÃO PEDAGÓGICA"
+        title="Planejamento Avaliativo"
+        description="Cadastre avaliações e acompanhe o andamento dos lançamentos por turma."
         action={action}
       />
       {isProfessor && !availableClasses.length && (
@@ -34,12 +34,12 @@ export default function ActivitiesPage({
       <section className="panel full-panel directory-panel">
         <div className="panel-heading">
           <div>
-            <h3>Atividades recentes</h3>
+            <h3>Avaliações do período letivo</h3>
             <p className="panel-subtitle">
-              Acompanhe entregas e lançamentos da escola.
+              Consulte valores, disciplinas, turmas e situação de cada avaliação.
             </p>
           </div>
-          <span className="period-label">{activities.length} atividades</span>
+          <span className="period-label">{activities.length} avaliações</span>
         </div>
         <ActivityList
           activities={activities}

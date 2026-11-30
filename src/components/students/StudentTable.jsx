@@ -65,7 +65,7 @@ export default function StudentTable({
                       <button
                         className="row-action"
                         type="button"
-                        title="Editar aluno"
+                        title="Atualizar estudante"
                         aria-label={`Editar aluno ${student.name}`}
                         onClick={() => onEdit(student)}
                       >
@@ -74,7 +74,7 @@ export default function StudentTable({
                       <button
                         className="row-action row-action-delete"
                         type="button"
-                        title="Excluir aluno"
+                        title="Excluir estudante"
                         aria-label={`Excluir aluno ${student.name}`}
                         onClick={() => onDelete(student)}
                       >

@@ -11,9 +11,9 @@ export default function ProfilePage({
   return (
     <>
       <SectionTitle
-        eyebrow="SUA CONTA"
-        title="Meu Perfil"
-        description="Atualize seus dados pessoais exibidos no EduControl."
+        eyebrow="ACESSO INSTITUCIONAL"
+        title="Minha Conta"
+        description="Atualize seus dados de identificação e a senha de acesso ao EduControl."
       />
       <section className="panel full-panel profile-panel">
         <form

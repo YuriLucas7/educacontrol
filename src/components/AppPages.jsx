@@ -38,7 +38,7 @@ export default function AppPages({
           {school.error}
         </p>
       )}
-      {activePage === 'Painel' && (
+      {activePage === 'Central Acadêmica' && (
         <DashboardPage
           accountName={authSession.accountName}
           students={school.visibleStudents}
@@ -54,7 +54,7 @@ export default function AppPages({
           onChangePage={changePage}
         />
       )}
-      {activePage === 'Alunos' && (
+      {activePage === 'Cadastro de Estudantes' && (
         <StudentsPage
           students={school.filteredStudents}
           totalCount={school.visibleStudents.length}
@@ -68,7 +68,7 @@ export default function AppPages({
           hasActiveClasses={school.availableClasses.length > 0}
         />
       )}
-      {activePage === 'Atividades' && (
+      {activePage === 'Planejamento Avaliativo' && (
         <ActivitiesPage
           activities={school.visibleActivities}
           canManage={school.canManageActivities}
@@ -79,7 +79,7 @@ export default function AppPages({
           onDelete={school.deleteActivity}
         />
       )}
-      {activePage === 'Turmas' && authSession.isDirector && (
+      {activePage === 'Gestão de Turmas' && authSession.isDirector && (
         <ClassesPage
           classes={school.classes}
           students={school.students}
@@ -90,7 +90,7 @@ export default function AppPages({
           onDelete={school.deleteClass}
         />
       )}
-      {activePage === 'Notas e Faltas' && (
+      {activePage === 'Diário de Classe' && (
         <GradesPage
           data={{
             students: school.visibleStudents,
@@ -107,7 +107,7 @@ export default function AppPages({
           actions={actions}
         />
       )}
-      {activePage === 'Aprovações' && (
+      {activePage === 'Revisão Acadêmica' && (
         <ApprovalsPage
           approvalTab={approvalTab}
           onTabChange={setApprovalTab}
@@ -125,7 +125,7 @@ export default function AppPages({
           actions={actions}
         />
       )}
-      {activePage === 'Meu Perfil' && (
+      {activePage === 'Minha Conta' && (
         <ProfilePage
           user={authSession.auth.user}
           todayValue={todayValue}
@@ -134,7 +134,7 @@ export default function AppPages({
           onPasswordSubmit={authSession.savePassword}
         />
       )}
-      {activePage === 'Suporte' && (
+      {activePage === 'Central de Atendimento' && (
         <SupportPage
           requests={support.requests}
           isDirector={authSession.isDirector}

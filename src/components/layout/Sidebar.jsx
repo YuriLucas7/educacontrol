@@ -62,7 +62,7 @@ export default function Sidebar({
           <span>Unidade Bom Despacho</span>
         </div>
       </div>
-      <p className="nav-caption">MENU PRINCIPAL</p>
+      <p className="nav-caption">GESTÃO ACADÊMICA</p>
       <nav className="sidebar-nav" aria-label="Navegação principal">
         {visibleNavigation.map((item) => (
           <button
@@ -74,10 +74,10 @@ export default function Sidebar({
           >
             <Icon name={item.icon} size={18} />
             <span>{item.label}</span>
-            {item.label === 'Aprovações' && pendingCount > 0 && (
+            {item.label === 'Revisão Acadêmica' && pendingCount > 0 && (
               <span className="nav-count">{pendingCount}</span>
             )}
-            {item.label === 'Suporte' && openSupportCount > 0 && (
+            {item.label === 'Central de Atendimento' && openSupportCount > 0 && (
               <span className="nav-count">{openSupportCount}</span>
             )}
           </button>
@@ -98,7 +98,7 @@ export default function Sidebar({
           <button
             type="button"
             className="profile-link"
-            onClick={() => onChangePage('Meu Perfil')}
+            onClick={() => onChangePage('Minha Conta')}
           >
             <Avatar initials={accountInitials} color="profile" />
             <span className="profile-details">

@@ -15,15 +15,15 @@ export default function SupportPage({
   const action = (
     <button type="button" className="button button-primary" onClick={onCreate}>
       <Icon name="plus" size={17} />
-      Nova solicitação
+      Abrir chamado
     </button>
   )
 
   return (
     <>
       <SectionTitle
-        eyebrow="ATENDIMENTO"
-        title={isDirector ? 'Central de suporte' : 'Minhas solicitações'}
+        eyebrow="ATENDIMENTO INSTITUCIONAL"
+        title={isDirector ? 'Central de Atendimento' : 'Meus Chamados'}
         description={
           isDirector
             ? 'Acompanhe e responda às solicitações enviadas pela equipe.'
@@ -44,7 +44,7 @@ export default function SupportPage({
       <section className="panel full-panel directory-panel">
         <div className="panel-heading">
           <div>
-            <h3>Solicitações</h3>
+            <h3>Chamados registrados</h3>
             <p className="panel-subtitle">
               {requests.length} registradas · {openCount} em acompanhamento
             </p>

@@ -26,7 +26,7 @@ export default function GradesPage({ data, filters, permissions, actions }) {
       onClick={() => actions.openGradeForm()}
     >
       <Icon name="plus" size={17} />
-      Novo lançamento
+      Registrar nota e falta
     </button>
   ) : null
 
@@ -34,8 +34,8 @@ export default function GradesPage({ data, filters, permissions, actions }) {
     <>
       <SectionTitle
         eyebrow="ACOMPANHAMENTO PEDAGÓGICO"
-        title="Notas e faltas"
-        description="Consulte médias e registre avaliações por aluno e período."
+        title="Diário de Classe"
+        description="Registre notas e faltas e acompanhe a situação acadêmica de cada estudante."
         action={addAction}
       />
       {isProfessor && !availableClasses.length && (
@@ -47,7 +47,7 @@ export default function GradesPage({ data, filters, permissions, actions }) {
       <section className="panel full-panel directory-panel academic-panel">
         <div className="panel-heading">
           <div>
-            <h3>Resumo acadêmico</h3>
+            <h3>Desempenho por estudante</h3>
             <p className="panel-subtitle">
               A média atualiza com notas numéricas registradas; avaliações
               devolvidas ficam fora do cálculo.
@@ -92,7 +92,7 @@ export default function GradesPage({ data, filters, permissions, actions }) {
       <section className="panel full-panel directory-panel launch-panel">
         <div className="panel-heading">
           <div>
-            <h3>Lançamentos e aprovação</h3>
+            <h3>Registros enviados para revisão</h3>
             <p className="panel-subtitle">
               {gradeEntries.length} avaliações · {pendingGradeCount} aguardando
               coordenação. Esse status é independente da situação acadêmica.

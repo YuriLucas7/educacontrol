@@ -34,7 +34,7 @@ export default function AppModals({ state, data, actions }) {
       <SupportModals state={state} actions={actions} />
       {modal === 'student' && (
         <Modal
-          title={studentToEdit ? 'Editar aluno' : 'Cadastrar aluno'}
+          title={studentToEdit ? 'Atualizar estudante' : 'Cadastrar estudante'}
           onClose={closeModal}
         >
           <StudentForm
@@ -49,7 +49,7 @@ export default function AppModals({ state, data, actions }) {
       )}
       {modal === 'activity' && (
         <Modal
-          title={activityToEdit ? 'Editar atividade' : 'Criar atividade'}
+          title={activityToEdit ? 'Atualizar avaliação' : 'Cadastrar avaliação'}
           onClose={closeModal}
         >
           <ActivityForm
@@ -63,7 +63,7 @@ export default function AppModals({ state, data, actions }) {
       )}
       {modal === 'class' && (
         <Modal
-          title={classToEdit ? 'Editar turma' : 'Criar turma'}
+          title={classToEdit ? 'Atualizar turma' : 'Cadastrar turma'}
           onClose={closeModal}
         >
           <ClassForm
@@ -76,7 +76,7 @@ export default function AppModals({ state, data, actions }) {
       )}
       {modal === 'gradeEntry' && (
         <Modal
-          title={gradeToEdit ? 'Editar lançamento' : 'Novo lançamento'}
+          title={gradeToEdit ? 'Ajustar registro acadêmico' : 'Registrar nota e falta'}
           onClose={closeModal}
         >
           <GradeEntryForm
@@ -90,7 +90,7 @@ export default function AppModals({ state, data, actions }) {
         </Modal>
       )}
       {modal === 'gradeApprove' && gradeToReview && (
-        <Modal title="Aprovar lançamento" onClose={closeModal}>
+        <Modal title="Validar registro acadêmico" onClose={closeModal}>
           <form className="modal-form" onSubmit={approveGrade} noValidate>
             <p className="grade-approval-message">
               Ao aprovar, a nota e as faltas ficam bloqueadas para edição. A
@@ -117,7 +117,7 @@ export default function AppModals({ state, data, actions }) {
         </Modal>
       )}
       {modal === 'gradeReturn' && gradeToReview && (
-        <Modal title="Devolver lançamento" onClose={closeModal}>
+        <Modal title="Solicitar correção do registro" onClose={closeModal}>
           <form className="modal-form" onSubmit={returnGrade} noValidate>
             <label>
               Justificativa
@@ -151,7 +151,7 @@ export default function AppModals({ state, data, actions }) {
         </Modal>
       )}
       {modal === 'gradeReopen' && gradeToReview && (
-        <Modal title="Reabrir lançamento aprovado" onClose={closeModal}>
+        <Modal title="Reabrir registro validado" onClose={closeModal}>
           <form className="modal-form" onSubmit={reopenGrade} noValidate>
             <p className="grade-approval-message">
               A reabertura autoriza edição e será registrada com sua

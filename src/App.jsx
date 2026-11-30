@@ -21,7 +21,7 @@ function getTodayValue() {
 
 export default function App() {
   const { theme, toggleTheme } = useTheme()
-  const [activePage, setActivePage] = useState('Painel')
+  const [activePage, setActivePage] = useState('Central Acadêmica')
   const [search, setSearch] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
@@ -33,7 +33,7 @@ export default function App() {
   const support = useSupport({
     enabled: Boolean(authSession.auth),
     modalState,
-    onCreated: () => setActivePage('Suporte'),
+    onCreated: () => setActivePage('Central de Atendimento'),
     refreshNotifications: notifications.addNotification,
   })
   const school = useSchoolData({
@@ -97,14 +97,14 @@ export default function App() {
   function handleGlobalSearch(value) {
     setSearch(value)
     if (value.trim()) {
-      setActivePage('Alunos')
+      setActivePage('Cadastro de Estudantes')
       setSidebarOpen(false)
     }
   }
 
   async function handleSignOut() {
     if (await authSession.handleSignOut()) {
-      setActivePage('Painel')
+      setActivePage('Central Acadêmica')
       setSidebarOpen(false)
     }
   }

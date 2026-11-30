@@ -29,14 +29,14 @@ export default function ApprovalsPage({
   return (
     <>
       <SectionTitle
-        eyebrow="CENTRAL DE REVISÃO"
-        title="Aprovações"
-        description="Revise os lançamentos acadêmicos e as atividades da escola."
+        eyebrow="CONFERÊNCIA PEDAGÓGICA"
+        title="Revisão Acadêmica"
+        description="Analise notas, faltas e avaliações antes da validação definitiva."
       />
       <section className="panel full-panel directory-panel">
         <div className="panel-heading">
           <div>
-            <h3>Fila de aprovações</h3>
+            <h3>Registros aguardando conferência</h3>
             <p className="panel-subtitle">
               {pendingGradeCount} notas e faltas · {pendingCount} atividades
               pendentes.
