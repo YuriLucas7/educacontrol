@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import AppModals from './components/AppModals.jsx'
 import AppPages from './components/AppPages.jsx'
 import AppHeader from './components/layout/AppHeader.jsx'
 import Sidebar from './components/layout/Sidebar.jsx'
 import NotificationPanel from './components/notifications/NotificationPanel.jsx'
 import useAuthSession from './hooks/useAuthSession.js'
+import useAppRouter from './hooks/useAppRouter.js'
 import useGradebook from './hooks/useGradebook.js'
 import useModalState from './hooks/useModalState.js'
 import useNotifications from './hooks/useNotifications.js'
@@ -12,6 +13,11 @@ import useSchoolData from './hooks/useSchoolData.js'
 import useTheme from './hooks/useTheme.js'
 import useSupport from './hooks/useSupport.js'
 import LoginPage from './pages/LoginPage.jsx'
+import {
+  defaultRoute,
+  routeByLabel,
+  routeByPath,
+} from './routes/navigation.js'
 
 function getTodayValue() {
   const today = new Date()
@@ -21,7 +27,9 @@ function getTodayValue() {
 
 export default function App() {
   const { theme, toggleTheme } = useTheme()
-  const [activePage, setActivePage] = useState('Central Acadêmica')
+  const { pathname, navigate } = useAppRouter()
+  const currentRoute = routeByPath(pathname)
+  const activePage = currentRoute?.label ?? defaultRoute.label
   const [search, setSearch] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
@@ -33,7 +41,7 @@ export default function App() {
   const support = useSupport({
     enabled: Boolean(authSession.auth),
     modalState,
-    onCreated: () => setActivePage('Central de Atendimento'),
+    onCreated: () => navigate('/atendimento'),
     refreshNotifications: notifications.addNotification,
   })
   const school = useSchoolData({
@@ -86,8 +94,42 @@ export default function App() {
     openRecoveryForm: gradebook.openRecoveryForm,
   }
 
+  useEffect(() => {
+    if (authSession.authLoading) return
+
+    if (!authSession.auth) {
+      if (pathname !== '/login') navigate('/login', { replace: true })
+      document.title = 'Entrar | EduControl'
+      return
+    }
+
+    if (
+      pathname === '/login' ||
+      !currentRoute ||
+      (currentRoute.directorOnly && !authSession.isDirector)
+    ) {
+      navigate(defaultRoute.path, { replace: true })
+      return
+    }
+
+    if (!window.location.hash) {
+      navigate(currentRoute.path, { replace: true })
+      return
+    }
+
+    document.title = `${currentRoute.label} | EduControl`
+  }, [
+    authSession.auth,
+    authSession.authLoading,
+    authSession.isDirector,
+    currentRoute,
+    navigate,
+    pathname,
+  ])
+
   function changePage(page) {
-    setActivePage(page)
+    const route = routeByLabel(page)
+    if (route) navigate(route.path)
     setSidebarOpen(false)
     notifications.setNotificationsOpen(false)
     authSession.setProfileFeedback(null)
@@ -97,14 +139,14 @@ export default function App() {
   function handleGlobalSearch(value) {
     setSearch(value)
     if (value.trim()) {
-      setActivePage('Cadastro de Estudantes')
+      navigate('/estudantes')
       setSidebarOpen(false)
     }
   }
 
   async function handleSignOut() {
     if (await authSession.handleSignOut()) {
-      setActivePage('Central Acadêmica')
+      navigate('/login', { replace: true })
       setSidebarOpen(false)
     }
   }
