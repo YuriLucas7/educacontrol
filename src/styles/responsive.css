@@ -1,0 +1,264 @@
+@media (min-width: 1500px) {
+  .page-content {
+    padding-right: 55px;
+    padding-left: 55px;
+  }
+}
+@media (max-width: 1150px) {
+  .sidebar {
+    width: 226px;
+  }
+  .main-area {
+    margin-left: 226px;
+  }
+  .topbar {
+    padding: 0 28px;
+  }
+  .page-content {
+    padding: 28px;
+  }
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .activity-due {
+    display: none;
+  }
+  .activity-panel .activity-row > .status {
+    font-size: 8px;
+  }
+}
+@media (max-width: 800px) {
+  .sidebar {
+    width: 250px;
+    transform: translateX(-100%);
+  }
+  .sidebar-open {
+    transform: translateX(0);
+  }
+  .mobile-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    display: block;
+    border: 0;
+    background: rgba(8, 20, 37, 0.4);
+  }
+  .main-area {
+    margin-left: 0;
+  }
+  .mobile-menu {
+    display: grid;
+    margin-right: 12px;
+  }
+  .sidebar-toggle {
+    display: none;
+  }
+  .sidebar-mobile-close {
+    position: absolute;
+    top: 16px;
+    right: 14px;
+    display: grid;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 6px;
+    color: #d7dfed;
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .topbar {
+    height: 62px;
+    padding: 0 20px;
+  }
+  .page-content {
+    padding: 25px 20px 40px;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .activity-due {
+    display: block;
+  }
+  .activity-panel .activity-row > .status {
+    font-size: 9px;
+  }
+}
+@media (max-width: 800px) {
+  .grade-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .topbar {
+    padding: 0 14px;
+  }
+  .topbar-actions {
+    gap: 10px;
+  }
+  .topbar-date,
+  .topbar-divider {
+    display: none;
+  }
+  .global-search {
+    width: min(36vw, 150px);
+  }
+  .breadcrumb {
+    font-size: 10px;
+  }
+  .page-content {
+    padding: 22px 14px 34px;
+  }
+  .section-title {
+    align-items: flex-start;
+    margin-bottom: 17px;
+  }
+  .section-title h2 {
+    font-size: 22px;
+  }
+  .section-description {
+    max-width: 260px;
+    line-height: 1.5;
+  }
+  .section-title .button {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .welcome-banner {
+    min-height: 137px;
+    padding: 19px;
+  }
+  .welcome-banner h2 {
+    max-width: 250px;
+    font-size: 17px;
+  }
+  .welcome-banner p {
+    max-width: 225px;
+    font-size: 10px;
+    line-height: 1.45;
+  }
+  .welcome-art {
+    position: absolute;
+    right: -80px;
+    bottom: 0;
+    opacity: 0.45;
+  }
+  .welcome-banner > div:first-child {
+    position: relative;
+    z-index: 1;
+  }
+  .metrics-grid {
+    gap: 9px;
+    margin: 12px 0;
+  }
+  .metric-card {
+    padding: 12px;
+  }
+  .metric-icon {
+    width: 29px;
+    height: 29px;
+    margin-bottom: 10px;
+  }
+  .metric-label {
+    font-size: 9px;
+  }
+  .metric-bottom {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .metric-bottom strong {
+    font-size: 21px;
+  }
+  .metric-trend {
+    font-size: 7px;
+  }
+  .metric-note {
+    font-size: 8px;
+  }
+  .panel {
+    padding: 15px 13px 9px;
+  }
+  .panel-heading {
+    gap: 8px;
+  }
+  .panel-heading h3 {
+    font-size: 12px;
+  }
+  .students-panel td {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .students-panel td:nth-child(3),
+  .students-panel th:nth-child(3) {
+    display: none;
+  }
+  .activity-row {
+    gap: 7px;
+  }
+  .activity-symbol {
+    flex-basis: 29px;
+    width: 29px;
+    height: 29px;
+  }
+  .activity-info strong {
+    max-width: 145px;
+  }
+  .activity-info span {
+    font-size: 8px;
+  }
+  .activity-due {
+    display: none;
+  }
+  .activity-row > .status {
+    font-size: 8px;
+  }
+  .overview-content {
+    align-items: flex-start;
+    gap: 14px;
+    padding: 3px 0 0;
+  }
+  .overview-copy {
+    min-width: 102px;
+  }
+  .overview-copy > strong {
+    font-size: 28px;
+  }
+  .chart-bars {
+    gap: 7px;
+    height: 76px;
+  }
+  .chart-labels {
+    gap: 6px;
+    font-size: 8px;
+  }
+  .chart-labels span:last-child {
+    white-space: nowrap;
+  }
+  .directory-panel .panel-heading {
+    align-items: flex-start;
+  }
+  .table-search {
+    width: 125px;
+  }
+  .directory-panel th,
+  .directory-panel td {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+  .full-panel {
+    padding: 15px 13px 10px;
+  }
+  .approval-actions {
+    gap: 2px;
+    margin-left: 0;
+  }
+  .text-action {
+    padding: 5px;
+  }
+  .select-compact {
+    max-width: 125px;
+    font-size: 9px;
+  }
+}

@@ -1,0 +1,212 @@
+.grade-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+  gap: 9px;
+  margin: 0 0 15px;
+  padding: 12px;
+  border: 1px solid #edf0f4;
+  border-radius: 5px;
+  background: #fafbfd;
+}
+.grade-filters label,
+.grade-form-grid label {
+  display: grid;
+  gap: 5px;
+  color: #64728a;
+  font-size: 9px;
+  font-weight: 650;
+}
+.grade-filters select {
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid #e3e8ef;
+  border-radius: 4px;
+  color: #40506a;
+  background: #fff;
+  font-size: 10px;
+}
+.grade-table {
+  min-width: 1120px;
+}
+.grade-table td {
+  vertical-align: middle;
+}
+.grade-table th {
+  white-space: nowrap;
+}
+.grade-status-rascunho {
+  color: #526f9b;
+  background: #edf2f9;
+}
+.grade-status-pendente {
+  color: #b37b32;
+  background: #fbf4e9;
+}
+.grade-status-aprovado {
+  color: #27866e;
+  background: #edf7f3;
+}
+.grade-status-devolvido {
+  color: #b25d5a;
+  background: #fbefee;
+}
+.grade-review-note {
+  display: block;
+  max-width: 190px;
+  margin-top: 5px;
+  color: #9c625d;
+  font-size: 9px;
+  line-height: 1.4;
+  white-space: normal;
+}
+.grade-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.grade-row-actions .text-action {
+  white-space: nowrap;
+}
+.locked-note {
+  color: #9aa4b2;
+  font-size: 9px;
+  white-space: nowrap;
+}
+.approval-tabs {
+  display: flex;
+  gap: 4px;
+  margin: -1px 0 15px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #edf0f4;
+}
+.approval-tabs button {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 4px;
+  color: #7d899a;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 650;
+}
+.approval-tabs button:hover {
+  color: #315981;
+  background: #f5f8fb;
+}
+.approval-tabs .approval-tab-active {
+  color: #173a68;
+  background: #edf3fa;
+}
+.grade-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.grade-form-actions {
+  flex-wrap: wrap;
+}
+.grade-form-actions .button {
+  flex: 1 1 auto;
+}
+.modal-form textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #e2e7ee;
+  border-radius: 5px;
+  color: #293950;
+  background: #fff;
+  font: inherit;
+  font-size: 11px;
+  resize: vertical;
+}
+.grade-approval-message,
+.grade-return-context {
+  padding: 10px 12px;
+  border: 1px solid #e7edf4;
+  border-radius: 5px;
+  color: #65738a;
+  background: #f7f9fc;
+  font-size: 10px;
+  line-height: 1.55;
+}
+.grade-return-context {
+  margin: 0;
+  border-color: #f1e2c7;
+  color: #8d6834;
+  background: #fffaf0;
+}
+.approval-tabs [role='tab']:focus-visible {
+  outline: 2px solid rgba(43, 125, 219, 0.4);
+}
+.academic-panel {
+  margin-bottom: 16px;
+}
+.launch-panel {
+  margin-top: 16px;
+}
+.academic-summary-table {
+  min-width: 1280px;
+}
+.academic-summary-table td {
+  vertical-align: middle;
+}
+.academic-status-em-andamento {
+  color: #526f9b;
+  background: #edf2f9;
+}
+.academic-status-aprovado {
+  color: #27866e;
+  background: #edf7f3;
+}
+.academic-status-recuperação {
+  color: #b37b32;
+  background: #fbf4e9;
+}
+.academic-status-reprovado {
+  color: #b25d5a;
+  background: #fbefee;
+}
+.recovery-policy-notice {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid #eed9ac;
+  border-left: 3px solid #d59a3d;
+  border-radius: 5px;
+  color: #705626;
+  background: #fffaf0;
+  font-size: 10px;
+  line-height: 1.55;
+}
+.recovery-cell {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+}
+.checkbox-field {
+  display: flex !important;
+  align-items: center;
+  gap: 9px !important;
+  padding: 8px 0;
+}
+.modal-form .checkbox-field input {
+  width: 15px;
+  min-height: 15px;
+  margin: 0;
+  accent-color: #173a68;
+}
+.profile-panel {
+  max-width: 680px;
+}
+.profile-form {
+  max-width: 480px;
+}
+.profile-form + .profile-form {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #edf0f4;
+}
+.profile-success {
+  margin: -4px 0 0;
+  color: #27866e;
+  font-size: 10px;
+}

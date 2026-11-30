@@ -1,0 +1,51 @@
+.auth-loading {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  color: #52617a;
+  background: #f5f7fb;
+  font-size: 13px;
+}
+.demo-session-notice,
+.auth-session-error {
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  border: 1px solid #eed9ac;
+  border-left: 3px solid #d59a3d;
+  border-radius: 5px;
+  color: #705626;
+  background: #fffaf0;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.auth-session-error {
+  border-color: #f1d8d6;
+  border-left-color: #b45d5c;
+  color: #a64e4a;
+  background: #fff5f4;
+}
+.mobile-menu,
+.mobile-scrim {
+  display: none;
+}
+.hamburger {
+  display: grid;
+  gap: 4px;
+}
+.hamburger i {
+  display: block;
+  width: 15px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: #53617a;
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

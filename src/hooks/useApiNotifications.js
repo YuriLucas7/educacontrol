@@ -1,19 +1,24 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { notificationApi } from '../services/dataService.js'
 
 export default function useApiNotifications(enabled) {
   const [notifications, setNotifications] = useState([])
   const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const loadingRef = useRef(false)
 
   const refresh = useCallback(async () => {
     if (!enabled) {
       setNotifications([])
       return
     }
+    if (loadingRef.current || document.visibilityState === 'hidden') return
+    loadingRef.current = true
     try {
       setNotifications(await notificationApi.list())
     } catch (error) {
       console.error('Não foi possível carregar as notificações.', error)
+    } finally {
+      loadingRef.current = false
     }
   }, [enabled])
 
@@ -21,8 +26,15 @@ export default function useApiNotifications(enabled) {
     // oxlint-disable-next-line react/set-state-in-effect -- sincroniza dados remotos após autenticação.
     refresh()
     if (!enabled) return undefined
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') refresh()
+    }
     const timer = window.setInterval(refresh, 30000)
-    return () => window.clearInterval(timer)
+    document.addEventListener('visibilitychange', handleVisibility)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', handleVisibility)
+    }
   }, [enabled, refresh])
 
   const unreadCount = useMemo(

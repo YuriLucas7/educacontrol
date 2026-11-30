@@ -1,0 +1,81 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(11, 24, 44, 0.5);
+  backdrop-filter: blur(3px);
+}
+.modal {
+  width: min(100%, 440px);
+  padding: 23px;
+  border: 1px solid #e9edf3;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 20px 70px rgba(12, 28, 51, 0.24);
+  animation: modal-in 0.18s ease-out;
+}
+.modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.modal-heading .eyebrow {
+  margin-bottom: 6px;
+  color: #7c91a9;
+}
+.modal-heading h2 {
+  margin: 0;
+  color: #172642;
+  font-size: 19px;
+  font-weight: 680;
+}
+.modal-form {
+  display: grid;
+  gap: 14px;
+}
+.modal-form label {
+  display: grid;
+  gap: 6px;
+  color: #52617a;
+  font-size: 10px;
+  font-weight: 650;
+}
+.modal-form input,
+.modal-form select {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid #e2e7ee;
+  border-radius: 5px;
+  color: #293950;
+  background: #fff;
+  font-size: 11px;
+}
+.modal-form input::placeholder {
+  color: #a3adba;
+}
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 15px;
+  border-top: 1px solid #edf0f4;
+}
+.modal-actions .button {
+  display: inline-flex;
+  flex: 0 1 190px;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  text-align: center;
+}
+.modal {
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+}

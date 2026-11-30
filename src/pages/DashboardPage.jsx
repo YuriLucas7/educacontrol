@@ -3,11 +3,13 @@ import Icon from '../components/Icon.jsx'
 import MetricCard from '../components/MetricCard.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
 import StudentTable from '../components/students/StudentTable.jsx'
+import { formatTodayLabels } from '../utils/formatters.js'
 
 export default function DashboardPage({
   accountName,
   students,
   activities,
+  gradeEntries,
   todayValue,
   pendingCount,
   pendingGradeCount,
@@ -17,6 +19,19 @@ export default function DashboardPage({
   onDeleteStudent,
   onChangePage,
 }) {
+  const dateLabels = formatTodayLabels(todayValue)
+  const approvedEntries = gradeEntries.filter(
+    (entry) => entry.status === 'Aprovado',
+  )
+  const gradeAverage = approvedEntries.length
+    ? approvedEntries.reduce((total, entry) => total + Number(entry.grade), 0) /
+      approvedEntries.length
+    : null
+  const absenceTotal = approvedEntries.reduce(
+    (total, entry) => total + Number(entry.absences || 0),
+    0,
+  )
+
   return (
     <>
       <SectionTitle
@@ -26,9 +41,7 @@ export default function DashboardPage({
       />
       <div className="welcome-banner">
         <div>
-          <span className="welcome-kicker">
-            TERÇA-FEIRA, 27 DE OUTUBRO DE 2026
-          </span>
+          <span className="welcome-kicker">{dateLabels.complete}</span>
           <h2>
             Bom dia, {accountName} <span>✦</span>
           </h2>
@@ -123,43 +136,30 @@ export default function DashboardPage({
             <p className="eyebrow">VISÃO GERAL</p>
             <h3>Resumo do período letivo</h3>
           </div>
-          <span className="period-label">2º semestre · 2026</span>
+          <span className="period-label">{dateLabels.period}</span>
         </div>
         <div className="overview-content">
           <div className="overview-copy">
             <strong>
-              87<span>%</span>
+              {gradeAverage === null ? '—' : gradeAverage.toFixed(1)}
             </strong>
             <p>
-              de presença média
+              média das notas
               <br />
-              nas turmas
+              aprovadas
             </p>
             <span className="positive-note">
-              ↑ 2,4% em relação ao mês passado
+              {approvedEntries.length} lançamentos aprovados
             </span>
           </div>
-          <div className="bar-chart" aria-label="Frequência média semanal">
-            <div className="chart-labels">
-              <span>Frequência média por semana</span>
-              <span>Meta: 90%</span>
-            </div>
-            <div className="chart-bars">
-              {[
-                { d: 'Seg', h: 72 },
-                { d: 'Ter', h: 88 },
-                { d: 'Qua', h: 63 },
-                { d: 'Qui', h: 94 },
-                { d: 'Sex', h: 79 },
-              ].map((bar) => (
-                <div className="chart-column" key={bar.d}>
-                  <div className="chart-track">
-                    <span style={{ height: `${bar.h}%` }} />
-                  </div>
-                  <small>{bar.d}</small>
-                </div>
-              ))}
-            </div>
+          <div className="overview-copy">
+            <strong>{absenceTotal}</strong>
+            <p>
+              faltas registradas
+              <br />
+              em lançamentos aprovados
+            </p>
+            <span className="positive-note">Dados calculados pela API</span>
           </div>
         </div>
       </section>

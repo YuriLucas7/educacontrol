@@ -1,0 +1,65 @@
+@media (min-width: 801px) {
+  .sidebar-collapsed .sidebar {
+    width: 76px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+  .sidebar-collapsed .sidebar-toggle {
+    left: 62px;
+  }
+  .sidebar-collapsed .main-area {
+    margin-left: 76px;
+  }
+  .sidebar-collapsed .brand {
+    justify-content: center;
+    margin-right: 0;
+    margin-left: 0;
+  }
+  .sidebar-collapsed .brand > span,
+  .sidebar-collapsed .school-switcher > div:nth-child(2),
+  .sidebar-collapsed .switch-chevron,
+  .sidebar-collapsed .nav-caption,
+  .sidebar-collapsed .nav-link > span:not(.nav-count),
+  .sidebar-collapsed .help-box,
+  .sidebar-collapsed .profile-details {
+    display: none;
+  }
+  .sidebar-collapsed .school-switcher {
+    justify-content: center;
+    padding: 8px;
+  }
+  .sidebar-collapsed .nav-caption {
+    margin: 0;
+  }
+  .sidebar-collapsed .sidebar-nav {
+    margin-top: 34px;
+  }
+  .sidebar-collapsed .nav-link {
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+  .sidebar-collapsed .nav-count {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    font-size: 8px;
+  }
+  .sidebar-collapsed .profile-row {
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+  .sidebar-collapsed .profile-link {
+    flex: none;
+    justify-content: center;
+  }
+  .sidebar-collapsed .profile-menu {
+    padding: 4px;
+  }
+}

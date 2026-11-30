@@ -16,3 +16,25 @@ export function formatNotificationDate(value) {
     timeStyle: 'short',
   }).format(date)
 }
+
+export function formatTodayLabels(value) {
+  const date = new Date(`${value}T12:00:00`)
+  return {
+    compact: new Intl.DateTimeFormat('pt-BR', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    })
+      .format(date)
+      .replace('.', ''),
+    complete: new Intl.DateTimeFormat('pt-BR', {
+      weekday: 'long',
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric',
+    })
+      .format(date)
+      .toLocaleUpperCase('pt-BR'),
+    period: `${date.getMonth() < 6 ? '1º' : '2º'} semestre · ${date.getFullYear()}`,
+  }
+}

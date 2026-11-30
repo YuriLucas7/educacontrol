@@ -20,12 +20,20 @@ export async function apiRequest(
   allowUnauthorized = false,
 ) {
   let response
+  const method = (options.method || 'GET').toUpperCase()
+  const csrfHeaders = ['GET', 'HEAD', 'OPTIONS'].includes(method)
+    ? {}
+    : { 'X-EduControl-CSRF': '1' }
 
   try {
     response = await fetch(`${apiBaseUrl}${path}`, {
       ...options,
       credentials: 'include',
-      headers: { 'Content-Type': 'application/json', ...options.headers },
+      headers: {
+        'Content-Type': 'application/json',
+        ...csrfHeaders,
+        ...options.headers,
+      },
       cache: 'no-store',
     })
   } catch {

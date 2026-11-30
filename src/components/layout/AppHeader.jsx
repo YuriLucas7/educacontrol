@@ -1,4 +1,5 @@
 import Icon from '../Icon.jsx'
+import { formatTodayLabels } from '../../utils/formatters.js'
 
 export default function AppHeader({
   activePage,
@@ -9,7 +10,10 @@ export default function AppHeader({
   onToggleNotifications,
   unreadCount,
   notificationPanel,
+  todayValue,
 }) {
+  const todayLabel = formatTodayLabels(todayValue).compact
+
   return (
     <header className="topbar">
       <div className="topbar-left">
@@ -58,7 +62,7 @@ export default function AppHeader({
         <div className="topbar-divider" />
         <div className="topbar-date">
           <span>Hoje</span>
-          <strong>27 out, 2026</strong>
+          <strong>{todayLabel}</strong>
         </div>
       </div>
     </header>

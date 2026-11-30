@@ -1,7 +1,13 @@
 import SectionTitle from '../components/SectionTitle.jsx'
 import { profileSexOptions } from '../config/appData.js'
 
-export default function ProfilePage({ user, todayValue, feedback, onSubmit }) {
+export default function ProfilePage({
+  user,
+  todayValue,
+  feedback,
+  onSubmit,
+  onPasswordSubmit,
+}) {
   return (
     <>
       <SectionTitle
@@ -60,6 +66,34 @@ export default function ProfilePage({ user, todayValue, feedback, onSubmit }) {
           <div className="modal-actions">
             <button className="button button-primary" type="submit">
               Salvar alterações
+            </button>
+          </div>
+        </form>
+        <form
+          className="modal-form profile-form"
+          onSubmit={onPasswordSubmit}
+          noValidate
+        >
+          <h3>Alterar senha</h3>
+          <label>
+            Senha atual
+            <input
+              name="currentPassword"
+              type="password"
+              autoComplete="current-password"
+            />
+          </label>
+          <label>
+            Nova senha
+            <input
+              name="newPassword"
+              type="password"
+              autoComplete="new-password"
+            />
+          </label>
+          <div className="modal-actions">
+            <button className="button button-primary" type="submit">
+              Alterar senha
             </button>
           </div>
         </form>

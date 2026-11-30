@@ -58,7 +58,8 @@ export default function AcademicSummaryTable({
                   </span>
                 </td>
                 <td>
-                  {summary.situation === 'Recuperação' ? (
+                  {summary.situation === 'Recuperação' ||
+                  summary.recoveryGrade !== null ? (
                     <div className="recovery-cell">
                       {summary.recoveryGrade === null ? (
                         <span>Não lançada</span>

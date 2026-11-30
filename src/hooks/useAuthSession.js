@@ -4,6 +4,7 @@ import {
   restoreSession,
   signIn,
   signOut,
+  updatePassword,
   updateProfile,
 } from '../services/authService.js'
 import { normalizeRole } from '../utils/user.js'
@@ -133,6 +134,28 @@ export default function useAuthSession() {
     }
   }
 
+  async function savePassword(event) {
+    event.preventDefault()
+    setProfileFeedback(null)
+    const form = new FormData(event.currentTarget)
+    try {
+      await updatePassword({
+        currentPassword: String(form.get('currentPassword') ?? ''),
+        newPassword: String(form.get('newPassword') ?? ''),
+      })
+      event.currentTarget.reset()
+      setProfileFeedback({
+        type: 'success',
+        message: 'Senha alterada com sucesso.',
+      })
+    } catch (error) {
+      setProfileFeedback({
+        type: 'error',
+        message: error.message || 'Não foi possível alterar a senha.',
+      })
+    }
+  }
+
   return {
     auth,
     authLoading,
@@ -143,6 +166,7 @@ export default function useAuthSession() {
     handleSignIn,
     handleSignOut,
     saveProfile,
+    savePassword,
     ...identity,
   }
 }

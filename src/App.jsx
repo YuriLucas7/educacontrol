@@ -154,15 +154,9 @@ export default function App() {
               onClear={notifications.clear}
             />
           }
+          todayValue={todayValue}
         />
         <div className="page-content">
-          {authSession.auth.demo && (
-            <p className="demo-session-notice" role="note">
-              <strong>Modo de demonstração:</strong> a verificação de
-              credenciais ocorre no frontend e não protege dados. Conecte o
-              backend de autenticação antes de usar em produção.
-            </p>
-          )}
           {authSession.authError && (
             <p className="auth-session-error" role="alert">
               {authSession.authError}
@@ -178,6 +172,7 @@ export default function App() {
               accountName={authSession.accountName}
               students={school.visibleStudents}
               activities={school.visibleActivities}
+              gradeEntries={gradebook.visibleGradeEntries}
               todayValue={todayValue}
               pendingCount={pendingCount}
               pendingGradeCount={gradebook.pendingGradeCount}
@@ -253,6 +248,7 @@ export default function App() {
               todayValue={todayValue}
               feedback={authSession.profileFeedback}
               onSubmit={authSession.saveProfile}
+              onPasswordSubmit={authSession.savePassword}
             />
           )}
         </div>

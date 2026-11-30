@@ -1,0 +1,128 @@
+.login-error {
+  margin: -6px 0 15px;
+  padding: 10px 12px;
+  border: 1px solid #f1d8d6;
+  border-radius: 5px;
+  color: #a64e4a;
+  background: #fff5f4;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.login-form {
+  display: grid;
+  gap: 9px;
+}
+.login-form > label,
+.password-label-row label {
+  color: #34425a;
+  font-size: 11px;
+  font-weight: 650;
+}
+.login-form > input,
+.password-field input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #dfe5ec;
+  border-radius: 5px;
+  color: #253650;
+  background: #fff;
+  font-size: 12px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.login-form > input:focus,
+.password-field input:focus {
+  border-color: #4a8f9b;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(48, 142, 139, 0.12);
+}
+.login-form input::placeholder {
+  color: #a5afbd;
+}
+.password-label-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 11px;
+}
+.password-field {
+  position: relative;
+}
+.password-field input {
+  padding-right: 46px;
+}
+.password-toggle {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 4px;
+  color: #78869a;
+  background: transparent;
+}
+.password-toggle:hover {
+  color: #1c456f;
+  background: #f3f6f9;
+}
+.password-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.login-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 45px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 5px;
+  color: #fff;
+  background: #173a68;
+  font-size: 12px;
+  font-weight: 650;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.login-submit:hover {
+  background: #214c80;
+}
+.login-submit:active {
+  transform: translateY(1px);
+}
+.login-submit:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+.login-submit span {
+  color: #a6d9ce;
+  font-size: 17px;
+  line-height: 1;
+}
+.login-security-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 20px 0 0;
+  color: #929eae;
+  font-size: 10px;
+}
+.login-security-note span {
+  color: #419a86;
+  font-size: 13px;
+}
+.login-footer {
+  display: flex;
+  justify-content: space-between;
+  width: min(100%, 390px);
+  margin: 0 auto;
+  color: #9aa4b2;
+  font-size: 9px;
+}

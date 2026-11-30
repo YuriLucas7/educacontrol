@@ -189,8 +189,9 @@ export default function AppModals({ state, data, actions }) {
               {summaryToRecover.period}
             </p>
             <p className="recovery-policy-notice" role="note">
-              A fórmula de recuperação não está definida no projeto. A nota será
-              salva, mas a situação permanecerá “Recuperação”.
+              A média final é calculada pela soma da média atual com a nota de
+              recuperação, dividida por 2. O aluno é aprovado com média final
+              igual ou superior a 6.
             </p>
             <label>
               Nota da recuperação

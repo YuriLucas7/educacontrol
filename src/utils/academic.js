@@ -73,13 +73,24 @@ export function buildAcademicSummaries(
       ),
     ).length
     const pendingRequired = completedRequiredCount < requiredActivities.length
-    const situation =
+    const initialSituation =
       average === null || pendingRequired
         ? 'Em andamento'
         : average >= 7
           ? 'Aprovado'
           : 'Recuperação'
     const recovery = recoveryGrades.find((item) => item.key === group.key)
+    const recoveryGrade = recovery?.grade ?? null
+    const finalAverage =
+      initialSituation === 'Recuperação' && recoveryGrade !== null
+        ? (average + Number(recoveryGrade)) / 2
+        : average
+    const situation =
+      initialSituation === 'Recuperação' && recoveryGrade !== null
+        ? finalAverage >= 6
+          ? 'Aprovado'
+          : 'Reprovado'
+        : initialSituation
     const totalAbsences = validEntries.reduce(
       (total, entry) =>
         total + (Number.isInteger(entry.absences) ? entry.absences : 0),
@@ -94,8 +105,9 @@ export function buildAcademicSummaries(
       validCount: validEntries.length,
       totalAbsences,
       average,
+      finalAverage,
       situation,
-      recoveryGrade: recovery?.grade ?? null,
+      recoveryGrade,
     }
   })
 }

@@ -32,3 +32,13 @@ export async function updateProfile(profile) {
     }),
   })
 }
+
+export async function updatePassword(passwords) {
+  return apiRequest('/api/auth/password', {
+    method: 'PUT',
+    body: JSON.stringify({
+      senhaAtual: passwords.currentPassword,
+      novaSenha: passwords.newPassword,
+    }),
+  })
+}
