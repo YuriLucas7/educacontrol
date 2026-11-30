@@ -110,6 +110,7 @@
     padding: 22px 14px 34px;
   }
   .section-title {
+    flex-direction: column;
     align-items: flex-start;
     margin-bottom: 17px;
   }
@@ -121,10 +122,30 @@
     line-height: 1.5;
   }
   .section-title .button {
+    width: 100%;
     min-height: 34px;
     padding: 0 9px;
+    justify-content: center;
     font-size: 10px;
     white-space: nowrap;
+  }
+  .grade-form-grid,
+  .grade-filters {
+    grid-template-columns: 1fr;
+  }
+  .modal-backdrop {
+    padding: 8px;
+    place-items: end center;
+  }
+  .modal {
+    width: 100%;
+    max-height: calc(100dvh - 16px);
+    padding: 18px;
+    border-radius: 12px;
+  }
+  .modal-actions .button {
+    flex: 1 1 100%;
+    width: 100%;
   }
   .welcome-banner {
     min-height: 137px;
@@ -181,6 +202,7 @@
     padding: 15px 13px 9px;
   }
   .panel-heading {
+    flex-wrap: wrap;
     gap: 8px;
   }
   .panel-heading h3 {
@@ -260,5 +282,13 @@
   .select-compact {
     max-width: 125px;
     font-size: 9px;
+  }
+}
+@media (max-width: 420px) {
+  .breadcrumb {
+    display: none;
+  }
+  .global-search {
+    width: min(55vw, 170px);
   }
 }
