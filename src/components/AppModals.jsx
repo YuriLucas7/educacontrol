@@ -72,7 +72,7 @@ export default function AppModals({ state, data, actions }) {
       )}
       {modal === 'gradeApprove' && gradeToReview && (
         <Modal title="Aprovar lançamento" onClose={closeModal}>
-          <form className="modal-form" onSubmit={approveGrade}>
+          <form className="modal-form" onSubmit={approveGrade} noValidate>
             <p className="grade-approval-message">
               Ao aprovar, a nota e as faltas ficam bloqueadas para edição. A
               reabertura depende de permissão específica.
@@ -99,7 +99,7 @@ export default function AppModals({ state, data, actions }) {
       )}
       {modal === 'gradeReturn' && gradeToReview && (
         <Modal title="Devolver lançamento" onClose={closeModal}>
-          <form className="modal-form" onSubmit={returnGrade}>
+          <form className="modal-form" onSubmit={returnGrade} noValidate>
             <label>
               Justificativa
               <textarea
@@ -133,7 +133,7 @@ export default function AppModals({ state, data, actions }) {
       )}
       {modal === 'gradeReopen' && gradeToReview && (
         <Modal title="Reabrir lançamento aprovado" onClose={closeModal}>
-          <form className="modal-form" onSubmit={reopenGrade}>
+          <form className="modal-form" onSubmit={reopenGrade} noValidate>
             <p className="grade-approval-message">
               A reabertura autoriza edição e será registrada com sua
               justificativa.
@@ -178,7 +178,7 @@ export default function AppModals({ state, data, actions }) {
           }
           onClose={closeModal}
         >
-          <form className="modal-form" onSubmit={saveRecoveryGrade}>
+          <form className="modal-form" onSubmit={saveRecoveryGrade} noValidate>
             <p className="grade-approval-message">
               {
                 students.find(

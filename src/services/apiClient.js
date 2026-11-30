@@ -1,11 +1,18 @@
-const configuredMode = import.meta.env.VITE_AUTH_MODE
-
-export const authMode =
-  import.meta.env.DEV && configuredMode !== 'api' ? 'demo' : 'api'
+export const authMode = 'api'
 
 const apiBaseUrl = (import.meta.env.VITE_AUTH_API_URL || '').replace(/\/$/, '')
 
 export const unauthorizedEvent = 'educontrol:unauthorized'
+
+function readValidationMessage(errors) {
+  if (Array.isArray(errors))
+    return errors
+      .map((item) => item?.error || item?.message || String(item))
+      .join(' ')
+  if (errors && typeof errors === 'object')
+    return Object.values(errors).flat().filter(Boolean).join(' ')
+  return ''
+}
 
 export async function apiRequest(
   path,
@@ -36,9 +43,9 @@ export async function apiRequest(
   }
 
   if (!response.ok) {
-    if (response.status === 401)
+    if (response.status === 401 && path !== '/api/auth/login')
       window.dispatchEvent(new Event(unauthorizedEvent))
-    const validation = payload?.errors?.map((item) => item.error).join(' ')
+    const validation = readValidationMessage(payload?.errors)
     throw new Error(
       validation || payload?.message || 'Não foi possível concluir a operação.',
     )

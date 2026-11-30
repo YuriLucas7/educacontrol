@@ -109,25 +109,6 @@ export default function useApiGradebook({
       event.nativeEvent.submitter?.value === 'Pendente'
         ? 'Pendente'
         : 'Rascunho'
-    const student = school.visibleStudents.find((item) => item.id === studentId)
-    const activity = school.visibleActivities.find(
-      (item) => item.id === activityId,
-    )
-
-    if (!student || !activity || student.classId !== activity.classId) {
-      modalState.setFormError('Selecione um aluno e uma atividade compatíveis.')
-      return
-    }
-    if (
-      !Number.isFinite(grade) ||
-      grade < 0 ||
-      grade > 10 ||
-      !Number.isInteger(absences) ||
-      absences < 0
-    ) {
-      modalState.setFormError('Informe nota e faltas válidas.')
-      return
-    }
 
     const body = {
       alunoId: studentId,
@@ -177,12 +158,7 @@ export default function useApiGradebook({
     const reason = String(
       new FormData(event.currentTarget).get('justification') ?? '',
     ).trim()
-    if (!entry || reason.length < 8) {
-      modalState.setFormError(
-        'A justificativa deve ter pelo menos 8 caracteres.',
-      )
-      return
-    }
+    if (!entry) return
     try {
       if (action === 'return' && canApproveGrades)
         await gradeApi.return(entry.id, reason)
@@ -209,16 +185,7 @@ export default function useApiGradebook({
     const student = school.visibleStudents.find(
       (item) => item.id === summary?.studentId,
     )
-    if (
-      !summary ||
-      !student ||
-      !Number.isFinite(grade) ||
-      grade < 0 ||
-      grade > 10
-    ) {
-      modalState.setFormError('Informe uma nota de recuperação válida.')
-      return
-    }
+    if (!summary || !student) return
     try {
       await gradeApi.saveRecovery({
         alunoId: summary.studentId,

@@ -10,7 +10,11 @@ export default function ProfilePage({ user, todayValue, feedback, onSubmit }) {
         description="Atualize seus dados pessoais exibidos no EduControl."
       />
       <section className="panel full-panel profile-panel">
-        <form className="modal-form profile-form" onSubmit={onSubmit}>
+        <form
+          className="modal-form profile-form"
+          onSubmit={onSubmit}
+          noValidate
+        >
           <label>
             Nome exibido no sistema
             <input

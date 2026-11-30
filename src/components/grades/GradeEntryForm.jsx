@@ -109,7 +109,11 @@ export default function GradeEntryForm({
   }
 
   return (
-    <form className="modal-form grade-entry-form" onSubmit={onSubmit}>
+    <form
+      className="modal-form grade-entry-form"
+      onSubmit={onSubmit}
+      noValidate
+    >
       <label>
         Aluno
         <select name="studentId" required defaultValue={entry?.studentId ?? ''}>

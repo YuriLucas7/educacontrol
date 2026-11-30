@@ -1,13 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { schoolApi } from '../services/dataService.js'
-import { calculateStudentAge } from '../utils/user.js'
 
 export default function useApiSchoolData({
   currentUser,
   isProfessor,
   isDirector,
   search,
-  todayValue,
   modalState,
   addNotification,
 }) {
@@ -83,15 +81,6 @@ export default function useApiSchoolData({
     const birthDate = String(form.get('birthDate') ?? '')
     const sex = String(form.get('sex') ?? '')
 
-    if (name.length < 3 || !email || !classId(className)) {
-      modalState.setFormError('Informe nome, e-mail e turma válidos.')
-      return
-    }
-    if (birthDate && calculateStudentAge(birthDate, todayValue) === null) {
-      modalState.setFormError('Informe uma data de nascimento válida.')
-      return
-    }
-
     const body = {
       nome: name,
       email,
@@ -120,17 +109,6 @@ export default function useApiSchoolData({
     const className = String(form.get('className') ?? '').trim()
     const period = String(form.get('period') ?? '').trim()
     const due = String(form.get('due') ?? '')
-
-    if (
-      title.length < 3 ||
-      subject.length < 2 ||
-      !classId(className) ||
-      !period ||
-      !due
-    ) {
-      modalState.setFormError('Preencha todos os campos obrigatórios.')
-      return
-    }
 
     const body = {
       titulo: title,

@@ -11,19 +11,9 @@ function LoginPage({ mode, initialError = '', onSignIn }) {
     event.preventDefault()
     setError('')
 
-    const normalizedEmail = email.trim()
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
-      setError('Informe um endereço de e-mail válido.')
-      return
-    }
-    if (password.length < 8) {
-      setError('A senha deve ter pelo menos 8 caracteres.')
-      return
-    }
-
     setIsSubmitting(true)
     try {
-      await onSignIn({ email: normalizedEmail, password })
+      await onSignIn({ email: email.trim(), password })
     } catch (signInError) {
       setError(
         signInError.message || 'Não foi possível entrar. Tente novamente.',

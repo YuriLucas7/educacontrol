@@ -8,7 +8,7 @@ export default function ActivityForm({
   onCancel,
 }) {
   return (
-    <form className="modal-form" onSubmit={onSubmit}>
+    <form className="modal-form" onSubmit={onSubmit} noValidate>
       <label>
         Nome da atividade
         <input

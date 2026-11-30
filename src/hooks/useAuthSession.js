@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import { profileSexOptions } from '../config/appData.js'
 import {
   authMode,
   restoreSession,
@@ -7,7 +6,6 @@ import {
   signOut,
   updateProfile,
 } from '../services/authService.js'
-import { profileStorageKey, restoreLocalProfile } from '../utils/storage.js'
 import { normalizeRole } from '../utils/user.js'
 import { unauthorizedEvent } from '../services/apiClient.js'
 
@@ -92,7 +90,7 @@ export default function useAuthSession() {
   async function handleSignIn(credentials) {
     setAuthError('')
     const session = await signIn(credentials)
-    setAuth(authMode === 'api' ? session : restoreLocalProfile(session))
+    setAuth(session)
   }
 
   async function handleSignOut() {
@@ -114,48 +112,9 @@ export default function useAuthSession() {
     const name = String(form.get('name') ?? '').trim()
     const sex = String(form.get('sex') ?? '')
     const birthDate = String(form.get('birthDate') ?? '')
-    const today = new Date()
-    today.setMinutes(today.getMinutes() - today.getTimezoneOffset())
-    const todayValue = today.toISOString().slice(0, 10)
-
-    if (name.length < 3 || name.length > 100) {
-      setProfileFeedback({
-        type: 'error',
-        message: 'Informe um nome com pelo menos 3 e no máximo 100 caracteres.',
-      })
-      return
-    }
-    if (sex && !profileSexOptions.some((option) => option.value === sex)) {
-      setProfileFeedback({
-        type: 'error',
-        message: 'Selecione uma opção válida para sexo.',
-      })
-      return
-    }
-    const parsedBirthDate = birthDate
-      ? new Date(`${birthDate}T00:00:00Z`)
-      : null
-    const validBirthDate =
-      !birthDate ||
-      (/^\d{4}-\d{2}-\d{2}$/.test(birthDate) &&
-        Number.isFinite(parsedBirthDate?.getTime()) &&
-        parsedBirthDate.toISOString().slice(0, 10) === birthDate)
-    if (!validBirthDate || birthDate > todayValue) {
-      setProfileFeedback({
-        type: 'error',
-        message: 'Informe uma data de nascimento válida, que não seja futura.',
-      })
-      return
-    }
-
     const profile = { name, sex, birthDate }
     try {
-      if (authMode === 'api') await updateProfile(profile)
-      else
-        window.localStorage.setItem(
-          profileStorageKey(auth.user.email),
-          JSON.stringify(profile),
-        )
+      await updateProfile(profile)
       setAuth((current) =>
         current
           ? { ...current, user: { ...current.user, ...profile } }

@@ -18,7 +18,7 @@ export default function StudentForm({
   ]
 
   return (
-    <form className="modal-form" onSubmit={onSubmit}>
+    <form className="modal-form" onSubmit={onSubmit} noValidate>
       <label>
         Nome completo
         <input

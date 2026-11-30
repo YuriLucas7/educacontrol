@@ -2,14 +2,11 @@
 
 Frontend do sistema acadêmico da Una, unidade Bom Despacho, desenvolvido com React e Vite.
 
-## Modos de execução
+## Execução com a API
 
-No desenvolvimento, o projeto usa o modo `demo` quando `VITE_AUTH_MODE` não é `api`. Nesse modo, dados demonstrativos ficam no navegador e nos arquivos de `public/mocks`.
-
-Para usar o backend e o PostgreSQL, crie `.env.local`:
+O frontend sempre usa o backend e o PostgreSQL. Para desenvolver localmente, crie `.env.local`:
 
 ```env
-VITE_AUTH_MODE=api
 VITE_AUTH_API_URL=http://localhost:5081
 ```
 
@@ -57,7 +54,7 @@ npm run build
 - `src/pages`: páginas do sistema.
 - `src/utils`: funções puras e formatação.
 - `src/styles.css`: estilos e responsividade.
-- `public/mocks`: dados usados exclusivamente no modo demo.
+- `public/mocks`: exemplos de dados para consulta e desenvolvimento; não são usados para validar ou persistir o sistema.
 
 ## Regras acadêmicas
 
