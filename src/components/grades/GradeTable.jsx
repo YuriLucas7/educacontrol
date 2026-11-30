@@ -19,7 +19,8 @@ export default function GradeTable({
             <th>Aluno</th>
             <th>Turma</th>
             <th>Disciplina</th>
-            <th>Atividade</th>
+            <th>Tipo</th>
+            <th>Referência</th>
             <th>Período letivo</th>
             <th>Nota</th>
             <th>Faltas</th>
@@ -42,16 +43,25 @@ export default function GradeTable({
                 <td>{student?.name ?? 'Aluno removido'}</td>
                 <td>{record.className}</td>
                 <td>{record.subject}</td>
-                <td>{activity?.title ?? 'Atividade removida'}</td>
+                <td>{record.type === 'Frequencia' ? 'Frequência' : 'Avaliação'}</td>
+                <td>
+                  {record.type === 'Frequencia'
+                    ? record.classDate
+                      ? new Date(`${record.classDate}T00:00:00`).toLocaleDateString('pt-BR')
+                      : 'Aula sem data'
+                    : activity?.title ?? 'Avaliação removida'}
+                </td>
                 <td>{record.period}</td>
                 <td>
                   <strong className="grade-value">
-                    {Number(record.grade).toLocaleString('pt-BR', {
-                      maximumFractionDigits: 2,
-                    })}
+                    {record.grade === null
+                      ? '—'
+                      : Number(record.grade).toLocaleString('pt-BR', {
+                          maximumFractionDigits: 2,
+                        })}
                   </strong>
                 </td>
-                <td>{record.absences}</td>
+                <td>{record.type === 'Frequencia' ? record.absences : '—'}</td>
                 <td>
                   <span
                     className={`status grade-status-${record.status.toLowerCase()}`}
@@ -130,7 +140,7 @@ export default function GradeTable({
           })}
           {!records.length && (
             <tr>
-              <td className="empty-cell" colSpan="9">
+              <td className="empty-cell" colSpan="10">
                 Nenhum lançamento corresponde aos filtros.
               </td>
             </tr>

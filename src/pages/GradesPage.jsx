@@ -26,7 +26,7 @@ export default function GradesPage({ data, filters, permissions, actions }) {
       onClick={() => actions.openGradeForm()}
     >
       <Icon name="plus" size={17} />
-      Registrar nota e falta
+      Registrar nota ou frequência
     </button>
   ) : null
 
@@ -35,7 +35,7 @@ export default function GradesPage({ data, filters, permissions, actions }) {
       <SectionTitle
         eyebrow="ACOMPANHAMENTO PEDAGÓGICO"
         title="Diário de Classe"
-        description="Registre notas e faltas e acompanhe a situação acadêmica de cada estudante."
+        description="Registre notas de avaliações ou a frequência das aulas em fluxos separados."
         action={addAction}
       />
       {isProfessor && !availableClasses.length && (

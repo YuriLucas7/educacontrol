@@ -38,7 +38,7 @@ export default function useAuthSession() {
     if (authMode === 'demo') return undefined
     const handleUnauthorized = () => {
       setAuth(null)
-      setAuthError('Sua sessão expirou. Entre novamente.')
+      setAuthError('Não foi possível validar seu acesso. Entre novamente.')
     }
     window.addEventListener(unauthorizedEvent, handleUnauthorized)
     return () =>

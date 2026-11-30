@@ -102,9 +102,11 @@ export default function useApiGradebook({
     event.preventDefault()
     const form = new FormData(event.currentTarget)
     const studentId = String(form.get('studentId') ?? '')
+    const type = String(form.get('type') ?? 'Avaliacao')
     const activityId = String(form.get('activityId') ?? '')
-    const grade = Number(form.get('grade'))
-    const absences = Number(form.get('absences'))
+    const student = school.visibleStudents.find((item) => item.id === studentId)
+    const isAttendance = type === 'Frequencia'
+    const gradeValue = String(form.get('grade') ?? '')
     const status =
       event.nativeEvent.submitter?.value === 'Pendente'
         ? 'Pendente'
@@ -112,9 +114,14 @@ export default function useApiGradebook({
 
     const body = {
       alunoId: studentId,
-      atividadeId: activityId,
-      nota: grade,
-      faltas: absences,
+      atividadeId: isAttendance ? null : activityId,
+      turmaId: student?.classId ?? null,
+      disciplina: isAttendance ? String(form.get('subject') ?? '').trim() : null,
+      periodo: isAttendance ? String(form.get('period') ?? '').trim() : null,
+      nota: isAttendance || gradeValue === '' ? null : Number(gradeValue),
+      faltas: isAttendance ? Number(form.get('absences')) : 0,
+      tipo: type,
+      dataAula: isAttendance ? String(form.get('classDate') ?? '') : null,
       status,
     }
     try {

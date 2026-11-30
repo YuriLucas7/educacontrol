@@ -22,9 +22,11 @@ export function buildAcademicSummaries(
       groups.set(key, { key, studentId, className, subject, period })
   }
 
-  gradeEntries.forEach((entry) =>
-    addGroup(entry.studentId, entry.className, entry.subject, entry.period),
-  )
+  gradeEntries
+    .filter((entry) => entry.type !== 'Frequencia')
+    .forEach((entry) =>
+      addGroup(entry.studentId, entry.className, entry.subject, entry.period),
+    )
   activities
     .filter((activity) => activity.requiredAssessment)
     .forEach((activity) => {
@@ -53,6 +55,7 @@ export function buildAcademicSummaries(
     )
     const validEntries = entries.filter(
       (entry) =>
+        entry.type !== 'Frequencia' &&
         entry.status !== 'Devolvido' &&
         Number.isFinite(Number(entry.grade)) &&
         entry.grade !== '' &&
@@ -91,11 +94,16 @@ export function buildAcademicSummaries(
           ? 'Aprovado'
           : 'Reprovado'
         : initialSituation
-    const totalAbsences = validEntries.reduce(
-      (total, entry) =>
-        total + (Number.isInteger(entry.absences) ? entry.absences : 0),
-      0,
-    )
+    const totalAbsences = entries
+      .filter(
+        (entry) =>
+          entry.type === 'Frequencia' && entry.status !== 'Devolvido',
+      )
+      .reduce(
+        (total, entry) =>
+          total + (Number.isInteger(entry.absences) ? entry.absences : 0),
+        0,
+      )
     return {
       ...group,
       entries,

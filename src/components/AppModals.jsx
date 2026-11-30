@@ -76,7 +76,7 @@ export default function AppModals({ state, data, actions }) {
       )}
       {modal === 'gradeEntry' && (
         <Modal
-          title={gradeToEdit ? 'Ajustar registro acadêmico' : 'Registrar nota e falta'}
+          title={gradeToEdit ? 'Ajustar registro acadêmico' : 'Registrar nota ou frequência'}
           onClose={closeModal}
         >
           <GradeEntryForm
@@ -93,7 +93,7 @@ export default function AppModals({ state, data, actions }) {
         <Modal title="Validar registro acadêmico" onClose={closeModal}>
           <form className="modal-form" onSubmit={approveGrade} noValidate>
             <p className="grade-approval-message">
-              Ao aprovar, a nota e as faltas ficam bloqueadas para edição. A
+              Ao validar, o registro acadêmico fica bloqueado para edição. A
               reabertura depende de permissão específica.
             </p>
             {formError && (
