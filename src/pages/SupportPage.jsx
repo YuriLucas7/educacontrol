@@ -12,12 +12,12 @@ export default function SupportPage({
   onClose,
 }) {
   const openCount = requests.filter((item) => item.status !== 'Fechada').length
-  const action = (
+  const action = !isDirector ? (
     <button type="button" className="button button-primary" onClick={onCreate}>
       <Icon name="plus" size={17} />
       Abrir chamado
     </button>
-  )
+  ) : null
 
   return (
     <>

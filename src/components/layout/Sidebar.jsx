@@ -84,16 +84,18 @@ export default function Sidebar({
         ))}
       </nav>
       <div className="sidebar-footer">
-        <div className="help-box">
-          <div className="help-icon">
-            <Icon name="support" size={17} />
+        {!isDirector && (
+          <div className="help-box">
+            <div className="help-icon">
+              <Icon name="support" size={17} />
+            </div>
+            <strong>Precisa de ajuda?</strong>
+            <span>Acesse nossa central de atendimento.</span>
+            <button type="button" onClick={onOpenSupport}>
+              Abrir chamado <Icon name="arrow" size={14} />
+            </button>
           </div>
-          <strong>Precisa de ajuda?</strong>
-          <span>Acesse nossa central de suporte.</span>
-          <button type="button" onClick={onOpenSupport}>
-            Falar com suporte <Icon name="arrow" size={14} />
-          </button>
-        </div>
+        )}
         <div className="profile-row">
           <button
             type="button"
